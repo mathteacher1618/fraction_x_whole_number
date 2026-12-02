@@ -744,7 +744,7 @@
         <div class="menu-grid">
           <div class="card" role="button" tabindex="0" onclick="startQuiz('unit1')">
             <h3 id="u1-title">單元一 : 分數 × 整數</h3>
-            <p id="u1-desc">每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分數以直式表示並訓練約去公因數。</p>
+            <p id="u1-desc">每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分母及帶分數整數部分最大為 16，分數以直式表示並訓練約去公因數。</p>
           </div>
         </div>
       </div>
@@ -884,7 +884,7 @@
         appTitle: '分數 × 整數',
         homeSubtitle: '請選擇學習單元',
         u1Title: '單元一 : 分數 × 整數',
-        u1Desc: '每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分數以直式表示並訓練約去公因數。',
+        u1Desc: '每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分母及帶分數整數部分最大為 16，分數以直式表示並訓練約去公因數。',
         backBtn: '← 返回單元選擇',
         qProgress: '題目',
         lvlEasy: '初階',
@@ -900,9 +900,9 @@
         nextBtn: '下一題 ➔',
         praise: ['太棒了！答對了！', '非常出色！計算與約簡完全正確！', '答得好！分數概念非常清晰！', '完全正確！太厲害了！'],
         encourage: ['再試試看！你可以的！', '差一點點，仔細觀察分子、分母與整數的關係！', '沒關係，重新計算並檢查是否已約至最簡！'],
-        hintEasy: '提示：整數乘以真分數，用整數乘分子，分母不變；若整數與分母有公因數，可先約簡再計算。',
+        hintEasy: '提示：整數乘以真分數時，約簡是與「分母」約去公因數，而不是與「分子」相約。',
         hintMedium: '提示：整數乘以假分數，方法與真分數相同，計算後若分子大於或等於分母，可化為帶分數或整數。',
-        hintHard: '提示：整數乘以帶分數時，先把帶分數化為假分數，再進行乘法與約簡，最後化為最簡分數或整數。',
+        hintHard: '提示：整數乘以帶分數時，先把帶分數化為假分數，再與分母約去公因數並計算，最後化為最簡分數或整數。',
         notReducedWarn: '數值正確，但還不是最簡分數！請把分子和分母繼續約簡至最簡形式。',
         improperMixedWarn: '帶分數的分數部分必須是真分數（分子小於分母）！',
         invalidInputWarn: '請輸入有效的整數或分數（分母不可為 0）！',
@@ -933,10 +933,10 @@
         modalStart: '確定'
       },
       en: {
-        appTitle: 'Integer × Fraction',
+        appTitle: 'Fraction × Integer',
         homeSubtitle: 'Please Select a Learning Unit',
-        u1Title: 'Unit 1: Integer × Fraction',
-        u1Desc: '10 non-repeating questions sorted from easy to hard: 4 Easy (integer × proper fraction), 3 Medium (integer × improper fraction), 3 Hard (integer × mixed number) with vertical fractions.',
+        u1Title: 'Unit 1 : Fraction × Integer',
+        u1Desc: '10 non-repeating questions sorted from easy to hard: 4 Easy (integer × proper fraction), 3 Medium (integer × improper fraction), 3 Hard (integer × mixed number); max denominator & mixed whole part = 16.',
         backBtn: '← Back to Menu',
         qProgress: 'Question',
         lvlEasy: 'Easy',
@@ -952,9 +952,9 @@
         nextBtn: 'Next Question ➔',
         praise: ['Excellent! Correct!', 'Great job! Calculation and simplification are spot-on!', 'Well done! Keep it up!', 'Awesome! You got it right!'],
         encourage: ['Try again! You can do it!', 'Almost there, check the numerator, denominator, and whole number!', 'Don\'t worry, recalculate and check simplest form!'],
-        hintEasy: 'Hint: Multiply the integer by the numerator while keeping the denominator; cancel common factors between the integer and denominator first.',
+        hintEasy: 'Hint: When multiplying an integer by a proper fraction, simplify common factors between the integer and the denominator—not the numerator.',
         hintMedium: 'Hint: Multiply the integer by the numerator; if the resulting fraction is improper or a whole number, simplify it.',
-        hintHard: 'Hint: Convert the mixed number to an improper fraction first, then multiply, cancel common factors, and simplify.',
+        hintHard: 'Hint: Convert the mixed number to an improper fraction first, cancel common factors with the denominator, and simplify.',
         notReducedWarn: 'The value is correct, but it is not in simplest form yet! Please reduce further.',
         improperMixedWarn: 'The fractional part of a mixed number must be a proper fraction (numerator < denominator)!',
         invalidInputWarn: 'Please enter a valid whole number or fraction (denominator cannot be 0)!',
@@ -1055,7 +1055,7 @@
     /**
      * 渲染斜線劃去約簡算式（參考 image_83ba01）
      */
-    function renderSlashCancelExpr(q, numVal, denVal, isImproper) {
+    function renderSlashCancelExpr(q, numVal, denVal) {
       const g = gcd(q.integer, denVal);
       if (g <= 1) {
         return q.swapOrder
@@ -1075,11 +1075,11 @@
 
     /**
      * 產生 10 題不重覆題目（難度由低至高排序）：
-     * - 4 題初階：整數 × 真分數（真分數為最簡分數，約簡由整數與分母進行，至少 2 題需約簡，至少 1 題為分數 × 整數）
-     * - 3 題中階：整數 × 假分數（分子 <= 20，分母為兩位數時必可約簡，至少 2 題需約簡，至少 1 題為假分數 × 整數）
-     * - 3 題高階：整數 × 帶分數（帶分數整數部分 <= 20，分母 <= 20，至少 2 題需約簡，至少 1 題為帶分數 × 整數）
+     * - 4 題初階：整數 × 最簡真分數（分母 <= 16），至少 1 題整數能與分子相約且不可與分母相約，至少 1 題整數能與分子及分母同時相約，至少 1 題不同乘法位置
+     * - 3 題中階：整數 × 假分數（分子 <= 16，分母 <= 16，分母為兩位數時必可約簡，至少 2 題需約簡，至少 1 題不同乘法位置）
+     * - 3 題高階：整數 × 帶分數（帶分數整數部分 <= 16，分母 <= 16，至少 2 題需約簡，至少 1 題不同乘法位置）
      */
-    function generateFractionQuestions(mode) {
+    function generateFractionQuestions() {
       const usedKeys = new Set();
       const easyList = [];
       const mediumList = [];
@@ -1113,50 +1113,64 @@
         };
       };
 
-      // 1. 初階（4 題）：整數 × 最簡真分數，至少 2 題由整數與分母約去公因數，至少 1 題不同乘法位置
-      const easyCancelPool = [];
-      const easyNoCancelPool = [];
+      // 1. 初階（4 題）：
+      // - 1 題：整數能與分子相約且不可與分母相約（gcd(integer, num) > 1 且 gcd(integer, den) === 1）
+      // - 1 題：整數能與分子及分母同時相約（gcd(integer, num) > 1 且 gcd(integer, den) > 1）
+      // - 至少 2 題整數能與分母相約（含上面同時相約那題，另再補整數能與分母相約的題目）
+      // - 至少 1 題不同乘法位置
+      const numOnlyCancelPool = [];
+      const bothCancelPool = [];
+      const denCancelPool = [];
+      const noCancelPool = [];
 
-      for (let den = 3; den <= 20; den++) {
+      for (let den = 3; den <= 16; den++) {
         for (let num = 1; num < den; num++) {
           if (gcd(num, den) !== 1) continue;
           for (let integer = 2; integer <= 15; integer++) {
-            const g = gcd(integer, den);
-            if (g > 1 && g < den) {
-              easyCancelPool.push({ integer, num, den, needsCancel: true });
-            } else if (g === 1) {
-              easyNoCancelPool.push({ integer, num, den, needsCancel: false });
+            const gIntNum = gcd(integer, num);
+            const gIntDen = gcd(integer, den);
+            if (gIntNum > 1 && gIntDen === 1) {
+              numOnlyCancelPool.push({ integer, num, den });
+            } else if (gIntNum > 1 && gIntDen > 1 && gIntDen < den) {
+              bothCancelPool.push({ integer, num, den });
+            } else if (gIntDen > 1 && gIntDen < den) {
+              denCancelPool.push({ integer, num, den });
+            } else if (gIntNum === 1 && gIntDen === 1) {
+              noCancelPool.push({ integer, num, den });
             }
           }
         }
       }
 
-      const easyCancelCount = 2 + (Math.random() < 0.5 ? 1 : 0);
-      const pickedEasy = shuffle([
-        ...shuffle(easyCancelPool).slice(0, easyCancelCount),
-        ...shuffle(easyNoCancelPool).slice(0, 4 - easyCancelCount)
+      const pickedNumOnly = pickRandom(numOnlyCancelPool);
+      const pickedBoth = pickRandom(bothCancelPool);
+      const extraDenOrNo = shuffle([
+        ...shuffle(denCancelPool).slice(0, 1),
+        ...shuffle(noCancelPool).slice(0, 1)
       ]);
+      const pickedEasy = shuffle([pickedNumOnly, pickedBoth, ...extraDenOrNo]);
       const easySwapFlags = shuffle([true, ...Array(3).fill(false).map(() => Math.random() < 0.4)]);
 
       pickedEasy.forEach((item, idx) => {
+        if (!item) return;
         const entry = buildQuestionEntry('easy', item, easySwapFlags[idx]);
         if (entry) easyList.push(entry);
       });
 
-      // 2. 中階（3 題）：整數 × 假分數（分子 <= 20，若分母為兩位數則確保能約簡，至少 2 題需約簡，至少 1 題不同乘法位置）
+      // 2. 中階（3 題）：整數 × 假分數（分子 <= 16，分母 <= 16，分母為兩位數時必可約簡，至少 2 題需約簡，至少 1 題不同乘法位置）
       const medCancelPool = [];
       const medNoCancelPool = [];
 
-      for (let den = 2; den <= 20; den++) {
-        for (let num = den + 1; num <= 20; num++) {
+      for (let den = 2; den <= 15; den++) {
+        for (let num = den + 1; num <= 16; num++) {
           const maxInt = num >= 10 ? 9 : 15;
           for (let integer = 2; integer <= maxInt; integer++) {
             const g = gcd(integer, den);
             if (den >= 10 && g === 1) continue;
             if (g > 1) {
-              medCancelPool.push({ integer, num, den, needsCancel: true });
+              medCancelPool.push({ integer, num, den });
             } else if (den < 10) {
-              medNoCancelPool.push({ integer, num, den, needsCancel: false });
+              medNoCancelPool.push({ integer, num, den });
             }
           }
         }
@@ -1174,23 +1188,23 @@
         if (entry) mediumList.push(entry);
       });
 
-      // 3. 高階（3 題）：整數 × 帶分數（帶分數整數部分 <= 20，分母 <= 20，至少 2 題需約簡，至少 1 題不同乘法位置）
+      // 3. 高階（3 題）：整數 × 帶分數（帶分數整數部分 <= 16，分母 <= 16，至少 2 題需約簡，至少 1 題不同乘法位置）
       const hardCancelPool = [];
       const hardNoCancelPool = [];
 
       for (let den = 2; den <= 16; den++) {
         for (let num = 1; num < den; num++) {
           if (gcd(num, den) !== 1) continue;
-          for (let whole = 1; whole <= 12; whole++) {
+          for (let whole = 1; whole <= 16; whole++) {
             const improperNum = whole * den + num;
             if (improperNum > 36) continue;
             const maxInt = improperNum >= 10 ? 9 : 12;
             for (let integer = 2; integer <= maxInt; integer++) {
               const g = gcd(integer, den);
               if (g > 1) {
-                hardCancelPool.push({ integer, whole, num, den, improperNum, needsCancel: true });
+                hardCancelPool.push({ integer, whole, num, den, improperNum });
               } else {
-                hardNoCancelPool.push({ integer, whole, num, den, improperNum, needsCancel: false });
+                hardNoCancelPool.push({ integer, whole, num, den, improperNum });
               }
             }
           }
@@ -1222,7 +1236,7 @@
 
       if (q.level === 'easy' || q.level === 'medium') {
         if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.num, q.den, false);
+          const cancelStep = renderSlashCancelExpr(q, q.num, q.den);
           const afterCancel = q.swapOrder
             ? `${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
             : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)}`;
@@ -1243,11 +1257,10 @@
         `;
       }
 
-      // 高階：先化帶分數為假分數，再提供約簡步驟
       const impFrac = renderFracHtml(q.improperNum, q.den);
       const step1Expr = q.swapOrder ? `${impFrac} × ${q.integer}` : `${q.integer} × ${impFrac}`;
       if (g > 1) {
-        const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den, true);
+        const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den);
         const afterCancel = q.swapOrder
           ? `${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
           : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)}`;
@@ -1281,7 +1294,7 @@
         const rawProdNum = q.integer * q.num;
 
         if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.num, q.den, false);
+          const cancelStep = renderSlashCancelExpr(q, q.num, q.den);
           const stepAfterCancelRow = q.swapOrder
             ? `<div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span></span></div>`
             : `<div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs"><span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)}</span></div>`;
@@ -1304,7 +1317,6 @@
           `;
         }
       } else {
-        // 高階：整數 × 帶分數
         const g = gcd(q.integer, q.den);
         const redInt = q.integer / g;
         const redDen = q.den / g;
@@ -1313,7 +1325,7 @@
 
         let cancelPartHtml = '';
         if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den, true);
+          const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den);
           const afterCancel = q.swapOrder
             ? `${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
             : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)}`;
@@ -1402,7 +1414,7 @@
      */
     function startQuiz(mode) {
       currentMode = 'unit1';
-      questions = generateFractionQuestions('unit1');
+      questions = generateFractionQuestions();
       currentQIndex = 0;
       records = [];
       startTimeObj = new Date();
@@ -1740,7 +1752,7 @@
         useCORS: true
       }).then(canvas => {
         const link = document.createElement('a');
-        link.download = `Integer_Times_Fraction_Report_${new Date().toISOString().slice(0, 10)}.png`;
+        link.download = `Fraction_Times_Integer_Report_${new Date().toISOString().slice(0, 10)}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }).catch(err => {
