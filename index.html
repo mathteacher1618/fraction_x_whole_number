@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>分數 × 整數 - 香港小學數學</title>
+  <title>分數 × 整數</title>
   <!-- 引入 html2canvas 程式庫以支援報告圖片下載 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
@@ -110,7 +110,7 @@
     }
 
     .card h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #1a365d;
       margin-bottom: 12px;
     }
@@ -167,7 +167,7 @@
       border-bottom: 2px solid #edf2f7;
       padding-bottom: 12px;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .quiz-progress {
@@ -187,7 +187,7 @@
 
     .level-badge {
       display: inline-block;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 12px;
       font-size: 0.85rem;
       font-weight: bold;
@@ -198,7 +198,7 @@
     .level-hard { background-color: #fed7d7; color: #9b2c2c; }
 
     .question-display {
-      margin: 25px 0;
+      margin: 22px 0;
       text-align: center;
     }
 
@@ -224,15 +224,173 @@
       min-height: 84px;
     }
 
+    /* 單元二圖像化練習樣式（參考 image_852cab, image_852d00, image_852d43） */
+    .visual-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 20px 16px;
+      border-radius: 14px;
+      margin: 12px auto 20px auto;
+      max-width: 680px;
+      border: 2px solid #cbd5e0;
+    }
+
+    .visual-stage-easy {
+      background-color: #d9ebb8;
+      border-color: #a7c974;
+    }
+
+    .visual-stage-medium {
+      background-color: #ffffff;
+      border-color: #cbd5e0;
+    }
+
+    .visual-stage-hard {
+      background-color: #8fd3f4;
+      border-color: #5bb5e5;
+    }
+
+    .bar-group-card {
+      display: inline-flex;
+      border: 2.5px solid #1a202c;
+      background: #ffffff;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .bar-cell {
+      width: 24px;
+      height: 54px;
+      border-right: 2px solid #1a202c;
+      background: #ffffff;
+    }
+
+    .bar-cell:last-child {
+      border-right: none;
+    }
+
+    .bar-cell.shaded-easy {
+      background-color: #d99b52;
+    }
+
+    .mixed-group-set {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .whole-block-box {
+      width: 56px;
+      height: 54px;
+      border: 2.5px solid #1a202c;
+      background-color: #e6ee9c;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .bar-cell.shaded-hard {
+      background-color: #e6ee9c;
+    }
+
+    .group-grid-box {
+      border: 2.5px solid #2e7d32;
+      border-radius: 14px;
+      padding: 8px 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+    }
+
+    .group-row-band {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+    }
+
+    .group-row-band.selected-row {
+      background-color: #f1f8c0;
+      border-color: #43a047;
+    }
+
+    .group-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      display: inline-block;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.12);
+    }
+
+    /* 選擇題選項按鈕樣式 */
+    .mcq-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 1fr));
+      gap: 14px;
+      max-width: 620px;
+      margin: 16px auto 8px auto;
+    }
+
+    .mcq-option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.55rem;
+      font-weight: bold;
+      color: #1a365d;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 68px;
+      transition: all 0.18s ease;
+    }
+
+    .mcq-option-btn:hover:not(:disabled) {
+      background: #ebf8ff;
+      border-color: #3182ce;
+      transform: translateY(-2px);
+    }
+
+    .mcq-option-btn.selected {
+      background: #ebf8ff;
+      border-color: #2b6cb0;
+      box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+    }
+
+    .mcq-option-btn.correct-choice {
+      background: #c6f6d5;
+      border-color: #2f855a;
+      color: #22543d;
+    }
+
+    .mcq-option-btn.wrong-choice {
+      background: #fed7d7;
+      border-color: #c53030;
+      color: #9b2c2c;
+    }
+
     /* 直式分數與帶分數樣式 */
     .math-frac {
       display: inline-flex;
       flex-direction: column;
       vertical-align: middle;
       text-align: center;
-      margin: 0 4px;
+      margin: 0 5px;
       line-height: 1.15;
-      font-size: 0.85em;
+      font-size: 0.88em;
     }
 
     .math-frac .numerator {
@@ -249,20 +407,58 @@
     .mixed-number {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
       vertical-align: middle;
+      gap: 3px;
     }
 
-    .mixed-whole {
-      font-size: 1em;
+    .mixed-number .whole-part {
+      font-size: 1.02em;
       font-weight: bold;
     }
 
+    /* 約簡斜線劃去樣式（參考 image_83ba01 與 image_8429fe） */
+    .cancel-token {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+    }
+
+    .cancel-token::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 2.5px;
+      background-color: #0284c7;
+      transform: rotate(-38deg);
+      pointer-events: none;
+    }
+
+    .cancel-after-top {
+      font-size: 0.72em;
+      color: #0284c7;
+      font-weight: bold;
+      margin-left: 2px;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .cancel-after-bottom {
+      font-size: 0.72em;
+      color: #0284c7;
+      font-weight: bold;
+      margin-left: 2px;
+      vertical-align: sub;
+      line-height: 1;
+    }
+
+    /* 直式分數輸入區 */
     .equation {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: bold;
       text-align: center;
-      margin: 22px 0 18px 0;
+      margin: 22px 0 12px 0;
       color: #2d3748;
       display: flex;
       justify-content: center;
@@ -271,7 +467,6 @@
       flex-wrap: wrap;
     }
 
-    /* 上下形式分數輸入器（參考 index_2.html） */
     .frac-input-group {
       display: inline-flex;
       align-items: center;
@@ -351,6 +546,7 @@
       font-size: 0.92rem;
       color: #718096;
       margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .btn {
@@ -400,6 +596,7 @@
       color: #22543d;
       border: 1px solid #9ae6b4;
       text-align: center;
+      font-size: 1.15rem;
     }
 
     .feedback-warning {
@@ -414,13 +611,13 @@
       border: 1px solid #feb2b2;
     }
 
-    /* 題解思路卡片樣式 */
+    /* 解題步驟卡片樣式（等號對齊） */
     .vertical-solution-card {
       background-color: #fff5f5;
       border: 1px solid #fed7d7;
       border-radius: 12px;
       padding: 20px;
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: left;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
@@ -445,118 +642,53 @@
     .step-container {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
       background: white;
       border: 1px solid #fed7d7;
       border-radius: 10px;
-      padding: 18px 20px;
+      padding: 18px;
       margin: 14px 0;
       font-size: 1.35rem;
       font-weight: bold;
       color: #2d3748;
-      line-height: 2.1;
-      overflow-x: auto;
+      line-height: 2.2;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.02);
     }
 
-    .step-row {
+    .aligned-step-table {
       display: grid;
-      grid-template-columns: auto 28px auto;
+      grid-template-columns: auto auto 1fr;
       align-items: center;
-      column-gap: 8px;
-      row-gap: 4px;
-      margin: 4px 0;
-      min-width: max-content;
+      column-gap: 10px;
+      row-gap: 12px;
+      width: 100%;
     }
 
     .step-lhs {
-      display: inline-flex;
+      justify-self: end;
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 6px;
-      justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
     .step-eq {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      justify-self: center;
+      color: #4a5568;
+      font-weight: bold;
+      padding: 0 2px;
     }
 
     .step-rhs {
-      display: inline-flex;
+      justify-self: start;
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 6px;
-      justify-content: flex-start;
+      flex-wrap: wrap;
     }
 
     .pink-txt {
       color: #e83e8c;
       font-weight: bold;
-    }
-
-    .blue-txt {
-      color: #2b6cb0;
-      font-weight: bold;
-    }
-
-    /* 參考 image_83ba01 的斜線劃去與約簡標示樣式 */
-    .slash-strike {
-      position: relative;
-      display: inline-block;
-      padding: 0 2px;
-    }
-
-    .slash-strike::after {
-      content: '';
-      position: absolute;
-      left: -2px;
-      right: -2px;
-      top: 50%;
-      height: 2.5px;
-      background-color: #0284c7;
-      transform: translateY(-50%) rotate(-32deg);
-      pointer-events: none;
-    }
-
-    .cancel-pair {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 2px;
-    }
-
-    .cancel-sub {
-      font-size: 0.72em;
-      color: #0284c7;
-      font-weight: bold;
-      line-height: 1;
-      transform: translateY(4px);
-    }
-
-    .cancel-sup {
-      font-size: 0.72em;
-      color: #0284c7;
-      font-weight: bold;
-      line-height: 1;
-      transform: translateY(-6px);
-    }
-
-    .hint-cancel-box {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-top: 10px;
-      color: #1a365d;
-      font-size: 1.2rem;
-      font-weight: bold;
-      line-height: 2.1;
-      overflow-x: auto;
-    }
-
-    .hint-cancel-box .step-row {
-      grid-template-columns: auto 24px auto;
     }
 
     .solution-footer-ans {
@@ -575,7 +707,7 @@
     .solution-footer-tip {
       color: #744210;
       font-size: 0.92rem;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     /* 分析報告界面 */
@@ -609,7 +741,6 @@
       padding: 6px 0;
       color: #4a5568;
       font-size: 0.95rem;
-      gap: 10px;
     }
 
     .report-row.dashed {
@@ -650,12 +781,12 @@
       background: #f0fff4;
       border: 1px solid #c6f6d5;
       border-radius: 8px;
-      padding: 10px 16px;
-      margin-bottom: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #22543d;
       font-weight: 500;
       flex-wrap: wrap;
@@ -666,16 +797,23 @@
       background: #fff5f5;
       border: 1px solid #fed7d7;
       border-radius: 8px;
-      padding: 10px 16px;
-      margin-bottom: 8px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #9b2c2c;
       font-weight: 500;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .item-q-title, .item-ans-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     /* Modal 彈窗 */
@@ -724,6 +862,8 @@
       .step-container { font-size: 1.15rem; padding: 14px; }
       .frac-part-input { width: 88px; height: 44px; font-size: 1.45rem; }
       .whole-input-box { width: 64px; height: 50px; font-size: 1.5rem; }
+      .mcq-options-grid { grid-template-columns: 1fr; }
+      .mcq-option-btn { font-size: 1.35rem; }
     }
   </style>
 </head>
@@ -745,6 +885,10 @@
           <div class="card" role="button" tabindex="0" onclick="startQuiz('unit1')">
             <h3 id="u1-title">單元一 : 分數 × 整數</h3>
             <p id="u1-desc">每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分母及帶分數整數部分最大為 16，分數以直式表示並訓練約去公因數。</p>
+          </div>
+          <div class="card" role="button" tabindex="0" onclick="startQuiz('unit2')">
+            <h3 id="u2-title">單元二 : 圖像化練習</h3>
+            <p id="u2-desc">每次 10 題不重覆，由低至高排序：4 題初階（真分數相加圖）、3 題中階（總數平分與選取圖）、3 題高階（帶分數相加圖），選出能代表乘法的算式。</p>
           </div>
         </div>
       </div>
@@ -768,20 +912,30 @@
             <div class="question-display">
               <div id="question-prompt-text" class="question-prompt">計算下列算式（答案請寫成最簡分數或整數）：</div>
               <div id="math-expr-display" class="math-expression-display"></div>
+              <div id="visual-diagram-area" class="hidden"></div>
             </div>
 
-            <div class="equation">
-              <span id="input-prefix-label">答案：</span>
-              <div id="fraction-input-wrapper" class="frac-input-group">
-                <input type="text" id="ans-whole" class="whole-input-box" placeholder="整" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'whole')">
-                <div class="stacked-frac-inputs">
-                  <input type="text" id="ans-num" class="frac-part-input" placeholder="分子" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'num')">
-                  <div class="frac-input-bar"></div>
-                  <input type="text" id="ans-den" class="frac-part-input" placeholder="分母" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'den')">
+            <!-- 單元一：直式分數輸入區 -->
+            <div id="unit1-answer-panel">
+              <div class="equation">
+                <span id="input-prefix-label">答案：</span>
+                <div id="fraction-input-wrapper" class="frac-input-group">
+                  <input type="text" id="ans-whole" class="whole-input-box" placeholder="整" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'whole')">
+                  <div class="stacked-frac-inputs">
+                    <input type="text" id="ans-num" class="frac-part-input" placeholder="分子" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'num')">
+                    <div class="frac-input-bar"></div>
+                    <input type="text" id="ans-den" class="frac-part-input" placeholder="分母" autocomplete="off" inputmode="numeric" onkeypress="handleFracKeyPress(event, 'den')">
+                  </div>
                 </div>
               </div>
+              <div id="input-hint-text" class="input-helper-hint">（若答案為整數，可只在「整」欄輸入；若為真分數或假分數，左邊「整」欄請留空；答案必須約至最簡形式）</div>
             </div>
-            <div id="input-hint-text" class="input-helper-hint">（若答案為整數，可只在「整」欄輸入；若為真分數或假分數，左邊「整」欄請留空；答案必須約至最簡形式）</div>
+
+            <!-- 單元二：圖像化乘法算式選擇區 -->
+            <div id="unit2-answer-panel" class="hidden">
+              <div id="mcq-options-grid" class="mcq-options-grid"></div>
+              <div id="mcq-helper-hint" class="input-helper-hint">（請點選一個最能代表圖中乘法意義的算式，再按「提交答案」）</div>
+            </div>
 
             <div id="action-area" style="margin-top: 22px;">
               <button type="button" id="btn-submit" class="btn btn-primary" onclick="checkAnswer()">提交答案</button>
@@ -847,9 +1001,9 @@
           </div>
 
           <div data-html2canvas-ignore="true" style="margin-top: 20px;">
-            <button class="btn btn-purple" onclick="downloadReportImage()"><span id="lbl-btn-download">💾 下載報告圖片</span></button>
-            <button class="btn btn-sky" onclick="retryPractice()"><span id="lbl-btn-retry">🔄 我想再試</span></button>
-            <button class="btn btn-gray" onclick="goHome()"><span id="lbl-btn-home">回到主頁重新選擇</span></button>
+            <button type="button" class="btn btn-purple" onclick="downloadReportImage()"><span id="lbl-btn-download">💾 下載報告圖片</span></button>
+            <button type="button" class="btn btn-sky" onclick="retryPractice()"><span id="lbl-btn-retry">🔄 我想再試</span></button>
+            <button type="button" class="btn btn-gray" onclick="goHome()"><span id="lbl-btn-home">回到主頁重新選擇</span></button>
           </div>
         </div>
       </div>
@@ -863,8 +1017,8 @@
       <h3 id="modal-title">提示</h3>
       <p id="modal-msg">內容訊息</p>
       <div class="modal-buttons">
-        <button id="modal-cancel-btn" class="btn btn-gray" style="flex: 1;" onclick="closeModal()">取消</button>
-        <button id="modal-confirm-btn" class="btn btn-primary" style="flex: 1;" onclick="confirmModalAction()">確定</button>
+        <button type="button" id="modal-cancel-btn" class="btn btn-gray" style="flex: 1;" onclick="closeModal()">取消</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-primary" style="flex: 1;" onclick="confirmModalAction()">確定</button>
       </div>
     </div>
   </div>
@@ -878,6 +1032,7 @@
     let wrongAttempts = 0;
     let startTimeObj = null;
     let modalActionCallback = null;
+    let selectedMcqIndex = null;
 
     const i18n = {
       zh: {
@@ -885,29 +1040,41 @@
         homeSubtitle: '請選擇學習單元',
         u1Title: '單元一 : 分數 × 整數',
         u1Desc: '每次 10 題，按難度由低至高排序：4 題初階（整數乘真分數）、3 題中階（整數乘假分數）、3 題高階（整數乘帶分數），分母及帶分數整數部分最大為 16，分數以直式表示並訓練約去公因數。',
+        u2Title: '單元二 : 圖像化練習',
+        u2Desc: '每次 10 題不重覆，由低至高排序：4 題初階（真分數相加圖）、3 題中階（總數平分與選取圖）、3 題高階（帶分數相加圖），選出能代表乘法的算式。',
         backBtn: '← 返回單元選擇',
         qProgress: '題目',
         lvlEasy: '初階',
         lvlMed: '中階',
         lvlHard: '高階',
         promptText: '計算下列算式（答案請寫成最簡分數或整數）：',
+        promptVisualEasy: '觀察下圖，選出能代表圖中真分數連加的乘法算式：',
+        promptVisualMed: '觀察下圖，選出能代表總數中選取部分份數的乘法算式：',
+        promptVisualHard: '觀察下圖，選出能代表圖中帶分數連加的乘法算式：',
         inputPrefixAns: '答案：',
         phWhole: '整',
         phNum: '分子',
         phDen: '分母',
         inputHint: '（若答案為整數，可只在「整」欄輸入；若為真分數或假分數，左邊「整」欄請留空；答案必須約至最簡形式）',
+        mcqHelperHint: '（請點選一個最能代表圖中乘法意義的算式，再按「提交答案」）',
+        selectOptionFirst: '請先點選一個算式選項！',
         submitBtn: '提交答案',
         nextBtn: '下一題 ➔',
         praise: ['太棒了！答對了！', '非常出色！計算與約簡完全正確！', '答得好！分數概念非常清晰！', '完全正確！太厲害了！'],
         encourage: ['再試試看！你可以的！', '差一點點，仔細觀察分子、分母與整數的關係！', '沒關係，重新計算並檢查是否已約至最簡！'],
+        encourageVisual: ['再試試看！你可以的！', '差一點點，仔細數一數有幾組、每組代表多少！', '沒關係，重新對照圖形再選一次！'],
         hintEasy: '提示：整數乘以真分數時，約簡是與「分母」約去公因數，而不是與「分子」相約。',
         hintMedium: '提示：整數乘以假分數，方法與真分數相同，計算後若分子大於或等於分母，可化為帶分數或整數。',
         hintHard: '提示：整數乘以帶分數時，先把帶分數化為假分數，再與分母約去公因數並計算，最後化為最簡分數或整數。',
+        hintVisualEasy: '提示：先看每條長條平分成幾份（分母）、塗色佔幾份（分子），再數一數共有幾組相同的分數。',
+        hintVisualMed: '提示：先數一數共有多少個圓點，再看平分成幾份，以及塗色佔了其中的幾份。',
+        hintVisualHard: '提示：先看每一組包含幾個完整的色塊和幾分之幾，再數一數共有幾組。',
         notReducedWarn: '數值正確，但還不是最簡分數！請把分子和分母繼續約簡至最簡形式。',
         improperMixedWarn: '帶分數的分數部分必須是真分數（分子小於分母）！',
         invalidInputWarn: '請輸入有效的整數或分數（分母不可為 0）！',
         verticalSolutionTitle: '📘 完整題解思路',
         verticalSolutionSub: '依分數乘法與約簡步驟詳細演算如下：',
+        visualSolutionSub: '看圖理解乘法意義與對應算式如下：',
         correctAnsIs: '正確答案為：',
         footerTip: '看懂題解步驟後，請點擊下一題繼續練習！',
         reportTitle: '練習完成！表現分析報告',
@@ -937,29 +1104,41 @@
         homeSubtitle: 'Please Select a Learning Unit',
         u1Title: 'Unit 1 : Fraction × Integer',
         u1Desc: '10 non-repeating questions sorted from easy to hard: 4 Easy (integer × proper fraction), 3 Medium (integer × improper fraction), 3 Hard (integer × mixed number); max denominator & mixed whole part = 16.',
+        u2Title: 'Unit 2 : Visual Practice',
+        u2Desc: '10 non-repeating visual questions sorted from easy to hard: 4 Easy (proper fraction sums), 3 Medium (equal parts & selected share), 3 Hard (mixed number sums); choose the matching multiplication expression.',
         backBtn: '← Back to Menu',
         qProgress: 'Question',
         lvlEasy: 'Easy',
         lvlMed: 'Medium',
         lvlHard: 'Hard',
         promptText: 'Calculate the following (write your answer in simplest form or as a whole number):',
+        promptVisualEasy: 'Look at the diagram and choose the multiplication expression for the repeated proper fractions:',
+        promptVisualMed: 'Look at the diagram and choose the multiplication expression for the shaded share of the total:',
+        promptVisualHard: 'Look at the diagram and choose the multiplication expression for the repeated mixed numbers:',
         inputPrefixAns: 'Answer:',
         phWhole: 'Int',
         phNum: 'Num',
         phDen: 'Den',
         inputHint: '(For whole numbers, enter only in the left box; for proper/improper fractions, leave the left box blank; simplify completely)',
+        mcqHelperHint: '(Tap an expression option that represents the diagram, then tap "Submit Answer")',
+        selectOptionFirst: 'Please select one expression option first!',
         submitBtn: 'Submit Answer',
         nextBtn: 'Next Question ➔',
         praise: ['Excellent! Correct!', 'Great job! Calculation and simplification are spot-on!', 'Well done! Keep it up!', 'Awesome! You got it right!'],
         encourage: ['Try again! You can do it!', 'Almost there, check the numerator, denominator, and whole number!', 'Don\'t worry, recalculate and check simplest form!'],
+        encourageVisual: ['Try again! You can do it!', 'Almost there, count the number of groups and the value of each group!', 'Don\'t worry, look closely at the picture and try again!'],
         hintEasy: 'Hint: When multiplying an integer by a proper fraction, simplify common factors between the integer and the denominator—not the numerator.',
         hintMedium: 'Hint: Multiply the integer by the numerator; if the resulting fraction is improper or a whole number, simplify it.',
         hintHard: 'Hint: Convert the mixed number to an improper fraction first, cancel common factors with the denominator, and simplify.',
+        hintVisualEasy: 'Hint: Count equal parts for the denominator, shaded parts for the numerator, and how many identical bars there are.',
+        hintVisualMed: 'Hint: Count the total number of dots, see how many equal rows/parts it is split into, and how many parts are highlighted.',
+        hintVisualHard: 'Hint: Check how many whole blocks and fractional parts are in each group, then count the number of groups.',
         notReducedWarn: 'The value is correct, but it is not in simplest form yet! Please reduce further.',
         improperMixedWarn: 'The fractional part of a mixed number must be a proper fraction (numerator < denominator)!',
         invalidInputWarn: 'Please enter a valid whole number or fraction (denominator cannot be 0)!',
         verticalSolutionTitle: '📘 Complete Solution Steps',
         verticalSolutionSub: 'Step-by-step calculation and simplification:',
+        visualSolutionSub: 'Visual meaning and corresponding multiplication expression:',
         correctAnsIs: 'Correct Answer: ',
         footerTip: 'Review the solution steps, then click Next Question!',
         reportTitle: 'Practice Complete! Performance Report',
@@ -994,20 +1173,20 @@
         b = a % b;
         a = t;
       }
-      return a || 1;
+      return a;
     }
 
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        [arr[i], arr[j]] = [arr[j], arr[i]];
       }
-      return copy;
+      return arr;
+    }
+
+    function pickRandom(array) {
+      return array[Math.floor(Math.random() * array.length)];
     }
 
     function renderFracHtml(num, den) {
@@ -1016,68 +1195,105 @@
 
     function renderMixedHtml(whole, num, den) {
       if (whole && whole > 0) {
-        return `<span class="mixed-number"><span class="mixed-whole">${whole}</span>${renderFracHtml(num, den)}</span>`;
+        return `<span class="mixed-number"><span class="whole-part">${whole}</span>${renderFracHtml(num, den)}</span>`;
       }
       return renderFracHtml(num, den);
     }
 
-    function formatSimplifiedAnswer(totalNum, totalDen) {
+    function simplifyToParts(totalNum, totalDen) {
       const g = gcd(totalNum, totalDen);
       const simpNum = totalNum / g;
       const simpDen = totalDen / g;
-      const whole = Math.floor(simpNum / simpDen);
-      const remNum = simpNum % simpDen;
-
-      let html = '';
-      let text = '';
-      if (remNum === 0) {
-        html = `<span>${whole}</span>`;
-        text = `${whole}`;
-      } else if (whole > 0) {
-        html = renderMixedHtml(whole, remNum, simpDen);
-        text = `${whole} ${remNum}/${simpDen}`;
-      } else {
-        html = renderFracHtml(simpNum, simpDen);
-        text = `${simpNum}/${simpDen}`;
+      if (simpDen === 1) {
+        return { whole: simpNum, num: 0, den: 1, simpNum, simpDen };
       }
+      if (simpNum > simpDen) {
+        const whole = Math.floor(simpNum / simpDen);
+        const remNum = simpNum % simpDen;
+        return { whole, num: remNum, den: simpDen, simpNum, simpDen };
+      }
+      return { whole: 0, num: simpNum, den: simpDen, simpNum, simpDen };
+    }
+
+    function formatAnswerHtml(parts) {
+      if (parts.den === 1 || parts.num === 0) {
+        return `${parts.whole}`;
+      }
+      if (parts.whole > 0) {
+        return renderMixedHtml(parts.whole, parts.num, parts.den);
+      }
+      return renderFracHtml(parts.num, parts.den);
+    }
+
+    function formatAnswerText(parts) {
+      if (parts.den === 1 || parts.num === 0) {
+        return `${parts.whole}`;
+      }
+      if (parts.whole > 0) {
+        return `${parts.whole} ${parts.num}/${parts.den}`;
+      }
+      return `${parts.num}/${parts.den}`;
+    }
+
+    function renderCancelledIntHtml(val, cancelFactor, reducedVal) {
+      if (!cancelFactor || cancelFactor <= 1) return `${val}`;
+      return `<span class="cancel-token">${val}</span><span class="cancel-after-top">${reducedVal}</span>`;
+    }
+
+    function renderCancelledDenHtml(den, cancelFactor, reducedDen) {
+      if (!cancelFactor || cancelFactor <= 1) return `${den}`;
+      return `<span class="cancel-token">${den}</span><span class="cancel-after-bottom">${reducedDen}</span>`;
+    }
+
+    function buildQuestionObj(level, integerVal, wholeVal, numVal, denVal, swapOrder) {
+      const impNum = wholeVal * denVal + numVal;
+      const totalNum = integerVal * impNum;
+      const totalDen = denVal;
+      const cancelFactor = gcd(integerVal, denVal);
+      const reducedInt = integerVal / cancelFactor;
+      const reducedDen = denVal / cancelFactor;
+      const ansParts = simplifyToParts(totalNum, totalDen);
+
+      const fractionHtml = wholeVal > 0
+        ? renderMixedHtml(wholeVal, numVal, denVal)
+        : renderFracHtml(numVal, denVal);
+
+      const displayHtml = swapOrder
+        ? `${fractionHtml} × ${integerVal}`
+        : `${integerVal} × ${fractionHtml}`;
+
+      const displayText = swapOrder
+        ? `${wholeVal > 0 ? wholeVal + ' ' : ''}${numVal}/${denVal} × ${integerVal}`
+        : `${integerVal} × ${wholeVal > 0 ? wholeVal + ' ' : ''}${numVal}/${denVal}`;
 
       return {
-        simpNum,
-        simpDen,
-        whole,
-        remNum,
-        value: simpNum / simpDen,
-        html,
-        text
+        level,
+        key: `${level}_${integerVal}_${wholeVal}_${numVal}_${denVal}_${swapOrder ? 1 : 0}`,
+        integerVal,
+        wholeVal,
+        numVal,
+        denVal,
+        impNum,
+        totalNum,
+        totalDen,
+        cancelFactor,
+        reducedInt,
+        reducedDen,
+        swapOrder,
+        ansParts,
+        ans: formatAnswerText(ansParts),
+        ansHtml: formatAnswerHtml(ansParts),
+        displayHtml,
+        displayText
       };
     }
 
     /**
-     * 渲染斜線劃去約簡算式（參考 image_83ba01）
-     */
-    function renderSlashCancelExpr(q, numVal, denVal) {
-      const g = gcd(q.integer, denVal);
-      if (g <= 1) {
-        return q.swapOrder
-          ? `${renderFracHtml(numVal, denVal)} × ${q.integer}`
-          : `${q.integer} × ${renderFracHtml(numVal, denVal)}`;
-      }
-      const redInt = q.integer / g;
-      const redDen = denVal / g;
-      const slashedInt = `<span class="cancel-pair"><span class="slash-strike">${q.integer}</span><span class="${q.swapOrder ? 'cancel-sub' : 'cancel-sup'}">${redInt}</span></span>`;
-      const slashedDen = `<span class="cancel-pair"><span class="slash-strike">${denVal}</span><span class="cancel-sub">${redDen}</span></span>`;
-      const fracWithSlashedDen = renderFracHtml(numVal, slashedDen);
-
-      return q.swapOrder
-        ? `${fracWithSlashedDen} × ${slashedInt}`
-        : `${slashedInt} × ${fracWithSlashedDen}`;
-    }
-
-    /**
-     * 產生 10 題不重覆題目（難度由低至高排序）：
-     * - 4 題初階：整數 × 最簡真分數（分母 <= 16），至少 1 題整數能與分子相約且不可與分母相約，至少 1 題整數能與分子及分母同時相約，至少 1 題不同乘法位置
-     * - 3 題中階：整數 × 假分數（分子 <= 16，分母 <= 16，分母為兩位數時必可約簡，至少 2 題需約簡，至少 1 題不同乘法位置）
-     * - 3 題高階：整數 × 帶分數（帶分數整數部分 <= 16，分母 <= 16，至少 2 題需約簡，至少 1 題不同乘法位置）
+     * 產生單元一 10 題不重覆題目，按難度由低至高排序：
+     * - 4 題初階（整數乘真分數）：分母最大 16，真分數為最簡分數，至少 2 題需約簡（由整數與分母相約），至少 1 題不同乘法位置；
+     *   其中 1 題整數能與分子相約且不可與分母相約，其中 1 題整數能與分子及分母同時相約。
+     * - 3 題中階（整數乘假分數）：分母最大 16，假分數分子不超過 16，若分母為兩位數則確保能約簡，至少 2 題需約簡，至少 1 題不同乘法位置。
+     * - 3 題高階（整數乘帶分數）：分母最大 16，帶分數整數部分最大 16，至少 2 題需約簡，至少 1 題不同乘法位置。
      */
     function generateFractionQuestions() {
       const usedKeys = new Set();
@@ -1085,309 +1301,693 @@
       const mediumList = [];
       const hardList = [];
 
-      const buildQuestionEntry = (level, item, swapOrder) => {
-        const key = `${level}_${item.integer}_${item.whole || 0}_${item.num}_${item.den}_${swapOrder ? 1 : 0}`;
-        if (usedKeys.has(key)) return null;
-        usedKeys.add(key);
-
-        const operandHtml = level === 'hard'
-          ? renderMixedHtml(item.whole, item.num, item.den)
-          : renderFracHtml(item.num, item.den);
-        const displayHtml = swapOrder ? `${operandHtml} × ${item.integer}` : `${item.integer} × ${operandHtml}`;
-        const effectiveNum = level === 'hard' ? item.improperNum : item.num;
-        const ansObj = formatSimplifiedAnswer(item.integer * effectiveNum, item.den);
-
-        return {
-          level,
-          key,
-          integer: item.integer,
-          whole: item.whole || 0,
-          num: item.num,
-          den: item.den,
-          improperNum: item.improperNum || item.num,
-          swapOrder,
-          displayHtml,
-          ansObj,
-          ans: ansObj.text,
-          ansValue: ansObj.value
-        };
-      };
-
-      // 1. 初階（4 題）：
-      // - 1 題：整數能與分子相約且不可與分母相約（gcd(integer, num) > 1 且 gcd(integer, den) === 1）
-      // - 1 題：整數能與分子及分母同時相約（gcd(integer, num) > 1 且 gcd(integer, den) > 1）
-      // - 至少 2 題整數能與分母相約（含上面同時相約那題，另再補整數能與分母相約的題目）
-      // - 至少 1 題不同乘法位置
-      const numOnlyCancelPool = [];
-      const bothCancelPool = [];
-      const denCancelPool = [];
-      const noCancelPool = [];
-
-      for (let den = 3; den <= 16; den++) {
-        for (let num = 1; num < den; num++) {
-          if (gcd(num, den) !== 1) continue;
-          for (let integer = 2; integer <= 15; integer++) {
-            const gIntNum = gcd(integer, num);
-            const gIntDen = gcd(integer, den);
-            if (gIntNum > 1 && gIntDen === 1) {
-              numOnlyCancelPool.push({ integer, num, den });
-            } else if (gIntNum > 1 && gIntDen > 1 && gIntDen < den) {
-              bothCancelPool.push({ integer, num, den });
-            } else if (gIntDen > 1 && gIntDen < den) {
-              denCancelPool.push({ integer, num, den });
-            } else if (gIntNum === 1 && gIntDen === 1) {
-              noCancelPool.push({ integer, num, den });
-            }
-          }
-        }
-      }
-
-      const pickedNumOnly = pickRandom(numOnlyCancelPool);
-      const pickedBoth = pickRandom(bothCancelPool);
-      const extraDenOrNo = shuffle([
-        ...shuffle(denCancelPool).slice(0, 1),
-        ...shuffle(noCancelPool).slice(0, 1)
-      ]);
-      const pickedEasy = shuffle([pickedNumOnly, pickedBoth, ...extraDenOrNo]);
-      const easySwapFlags = shuffle([true, ...Array(3).fill(false).map(() => Math.random() < 0.4)]);
-
-      pickedEasy.forEach((item, idx) => {
-        if (!item) return;
-        const entry = buildQuestionEntry('easy', item, easySwapFlags[idx]);
-        if (entry) easyList.push(entry);
-      });
-
-      // 2. 中階（3 題）：整數 × 假分數（分子 <= 16，分母 <= 16，分母為兩位數時必可約簡，至少 2 題需約簡，至少 1 題不同乘法位置）
-      const medCancelPool = [];
-      const medNoCancelPool = [];
-
-      for (let den = 2; den <= 15; den++) {
-        for (let num = den + 1; num <= 16; num++) {
-          const maxInt = num >= 10 ? 9 : 15;
-          for (let integer = 2; integer <= maxInt; integer++) {
-            const g = gcd(integer, den);
-            if (den >= 10 && g === 1) continue;
-            if (g > 1) {
-              medCancelPool.push({ integer, num, den });
-            } else if (den < 10) {
-              medNoCancelPool.push({ integer, num, den });
-            }
-          }
-        }
-      }
-
-      const medCancelCount = 2 + (Math.random() < 0.5 ? 1 : 0);
-      const pickedMed = shuffle([
-        ...shuffle(medCancelPool).slice(0, medCancelCount),
-        ...shuffle(medNoCancelPool).slice(0, 3 - medCancelCount)
-      ]);
-      const medSwapFlags = shuffle([true, ...Array(2).fill(false).map(() => Math.random() < 0.4)]);
-
-      pickedMed.forEach((item, idx) => {
-        const entry = buildQuestionEntry('medium', item, medSwapFlags[idx]);
-        if (entry) mediumList.push(entry);
-      });
-
-      // 3. 高階（3 題）：整數 × 帶分數（帶分數整數部分 <= 16，分母 <= 16，至少 2 題需約簡，至少 1 題不同乘法位置）
-      const hardCancelPool = [];
-      const hardNoCancelPool = [];
-
+      const properFractions = [];
       for (let den = 2; den <= 16; den++) {
         for (let num = 1; num < den; num++) {
-          if (gcd(num, den) !== 1) continue;
-          for (let whole = 1; whole <= 16; whole++) {
-            const improperNum = whole * den + num;
-            if (improperNum > 36) continue;
-            const maxInt = improperNum >= 10 ? 9 : 12;
-            for (let integer = 2; integer <= maxInt; integer++) {
-              const g = gcd(integer, den);
-              if (g > 1) {
-                hardCancelPool.push({ integer, whole, num, den, improperNum });
-              } else {
-                hardNoCancelPool.push({ integer, whole, num, den, improperNum });
-              }
+          if (gcd(num, den) === 1) {
+            properFractions.push({ num, den });
+          }
+        }
+      }
+
+      const bothFactorFracs = properFractions.filter(f => f.num >= 2 && f.den >= 4 && gcd(f.num, f.den) === 1);
+      for (const f of shuffle(bothFactorFracs)) {
+        for (const k of shuffle([2, 3, 4, 5, 6])) {
+          const intVal = f.num * k;
+          if (intVal >= 2 && intVal <= 15 && gcd(intVal, f.den) > 1 && gcd(intVal, f.num) > 1) {
+            const q = buildQuestionObj('easy', intVal, 0, f.num, f.den, true);
+            if (!usedKeys.has(q.key)) {
+              usedKeys.add(q.key);
+              easyList.push(q);
+              break;
+            }
+          }
+        }
+        if (easyList.length === 1) break;
+      }
+
+      const numOnlyFracs = properFractions.filter(f => f.num >= 2 && f.den >= 3);
+      for (const f of shuffle(numOnlyFracs)) {
+        for (const k of shuffle([2, 3, 4, 5, 6])) {
+          const intVal = f.num * k;
+          if (intVal >= 2 && intVal <= 15 && gcd(intVal, f.num) > 1 && gcd(intVal, f.den) === 1) {
+            const q = buildQuestionObj('easy', intVal, 0, f.num, f.den, false);
+            if (!usedKeys.has(q.key)) {
+              usedKeys.add(q.key);
+              easyList.push(q);
+              break;
+            }
+          }
+        }
+        if (easyList.length === 2) break;
+      }
+
+      for (const f of shuffle(properFractions)) {
+        if (easyList.length >= 4) break;
+        const needCancel = easyList.filter(item => item.cancelFactor > 1).length < 2;
+        const maxInt = f.num >= 10 ? 9 : 16;
+        const intPool = [];
+        for (let i = 2; i <= maxInt; i++) {
+          const gDen = gcd(i, f.den);
+          const gNum = gcd(i, f.num);
+          if (needCancel) {
+            if (gDen > 1 && gNum === 1) intPool.push(i);
+          } else {
+            if (gDen === 1 && gNum === 1) intPool.push(i);
+          }
+        }
+        if (intPool.length === 0) continue;
+        const intVal = pickRandom(intPool);
+        const swapOrder = easyList.length === 2 ? true : Math.random() < 0.35;
+        const q = buildQuestionObj('easy', intVal, 0, f.num, f.den, swapOrder);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          easyList.push(q);
+        }
+      }
+
+      while (easyList.length < 4) {
+        const f = pickRandom(properFractions);
+        const intVal = f.num >= 10 ? Math.floor(Math.random() * 8) + 2 : Math.floor(Math.random() * 15) + 2;
+        const q = buildQuestionObj('easy', intVal, 0, f.num, f.den, easyList.length % 2 === 1);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          easyList.push(q);
+        }
+      }
+
+      const improperFractions = [];
+      for (let den = 2; den <= 16; den++) {
+        for (let num = den + 1; num <= 16; num++) {
+          improperFractions.push({ num, den });
+        }
+      }
+
+      const medCancelPairs = [];
+      for (const f of improperFractions) {
+        const maxInt = f.num >= 10 ? 9 : 16;
+        for (let intVal = 2; intVal <= maxInt; intVal++) {
+          const gDen = gcd(intVal, f.den);
+          const twoDigitDenOk = f.den >= 10 ? gDen > 1 : true;
+          if (gDen > 1 && twoDigitDenOk) {
+            medCancelPairs.push({ intVal, num: f.num, den: f.den });
+          }
+        }
+      }
+
+      for (const pair of shuffle(medCancelPairs)) {
+        if (mediumList.length >= 2) break;
+        const swapOrder = mediumList.length === 1;
+        const q = buildQuestionObj('medium', pair.intVal, 0, pair.num, pair.den, swapOrder);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          mediumList.push(q);
+        }
+      }
+
+      const medAnyPairs = [];
+      for (const f of improperFractions) {
+        const maxInt = f.num >= 10 ? 9 : 16;
+        for (let intVal = 2; intVal <= maxInt; intVal++) {
+          const gDen = gcd(intVal, f.den);
+          const twoDigitDenOk = f.den >= 10 ? gDen > 1 : true;
+          if (twoDigitDenOk) {
+            medAnyPairs.push({ intVal, num: f.num, den: f.den });
+          }
+        }
+      }
+
+      for (const pair of shuffle(medAnyPairs)) {
+        if (mediumList.length >= 3) break;
+        const q = buildQuestionObj('medium', pair.intVal, 0, pair.num, pair.den, false);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          mediumList.push(q);
+        }
+      }
+
+      const mixedNumbers = [];
+      for (let whole = 1; whole <= 16; whole++) {
+        for (let den = 2; den <= 16; den++) {
+          for (let num = 1; num < den; num++) {
+            if (gcd(num, den) === 1) {
+              mixedNumbers.push({ whole, num, den });
             }
           }
         }
       }
 
-      const hardCancelCount = 2 + (Math.random() < 0.5 ? 1 : 0);
-      const pickedHard = shuffle([
-        ...shuffle(hardCancelPool).slice(0, hardCancelCount),
-        ...shuffle(hardNoCancelPool).slice(0, 3 - hardCancelCount)
-      ]);
-      const hardSwapFlags = shuffle([true, ...Array(2).fill(false).map(() => Math.random() < 0.4)]);
+      const hardCancelPairs = [];
+      for (const m of shuffle(mixedNumbers)) {
+        const impNum = m.whole * m.den + m.num;
+        if (impNum > 35) continue;
+        const maxInt = impNum >= 10 ? 9 : 12;
+        for (let intVal = 2; intVal <= maxInt; intVal++) {
+          if (gcd(intVal, m.den) > 1) {
+            hardCancelPairs.push({ intVal, whole: m.whole, num: m.num, den: m.den });
+            break;
+          }
+        }
+        if (hardCancelPairs.length >= 30) break;
+      }
 
-      pickedHard.forEach((item, idx) => {
-        const entry = buildQuestionEntry('hard', item, hardSwapFlags[idx]);
-        if (entry) hardList.push(entry);
-      });
+      for (const pair of shuffle(hardCancelPairs)) {
+        if (hardList.length >= 2) break;
+        const swapOrder = hardList.length === 1;
+        const q = buildQuestionObj('hard', pair.intVal, pair.whole, pair.num, pair.den, swapOrder);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          hardList.push(q);
+        }
+      }
+
+      for (const m of shuffle(mixedNumbers)) {
+        if (hardList.length >= 3) break;
+        const impNum = m.whole * m.den + m.num;
+        if (impNum > 30) continue;
+        const intVal = impNum >= 10 ? Math.floor(Math.random() * 8) + 2 : Math.floor(Math.random() * 9) + 2;
+        const q = buildQuestionObj('hard', intVal, m.whole, m.num, m.den, false);
+        if (!usedKeys.has(q.key)) {
+          usedKeys.add(q.key);
+          hardList.push(q);
+        }
+      }
 
       return [...easyList.slice(0, 4), ...mediumList.slice(0, 3), ...hardList.slice(0, 3)];
     }
 
     /**
-     * 產生錯題提示第二步的約簡步驟 HTML（參考 image_83ba01，等號垂直對齊）
+     * 產生單元二（圖像化練習）10 題不重覆題目，按難度由低至高排序：
+     * - 4 題初階：4 個以內的真分數相加圖片（參考 image_852cab）
+     * - 3 題中階：總數、分成多少份、取其中多少份圖片（參考 image_852d00）
+     * - 3 題高階：3 個以內的帶分數相加圖片（參考 image_852d43）
      */
-    function buildSecondStepHintHtml(q) {
-      const g = gcd(q.integer, q.den);
-      const redInt = q.integer / g;
-      const redDen = q.den / g;
+    function generateVisualQuestions() {
+      const usedKeys = new Set();
+      const easyVisual = [];
+      const mediumVisual = [];
+      const hardVisual = [];
 
-      if (q.level === 'easy' || q.level === 'medium') {
-        if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.num, q.den);
-          const afterCancel = q.swapOrder
-            ? `${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
-            : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)}`;
+      const buildMultExprHtml = (count, fracHtml, swapOrder) => {
+        return swapOrder ? `${fracHtml} × ${count}` : `${count} × ${fracHtml}`;
+      };
+
+      const buildMultExprText = (count, fracText, swapOrder) => {
+        return swapOrder ? `${fracText} × ${count}` : `${count} × ${fracText}`;
+      };
+
+      const easyCandidates = [];
+      for (let den = 3; den <= 8; den++) {
+        for (let num = 1; num < den; num++) {
+          for (let count = 2; count <= 4; count++) {
+            easyCandidates.push({ count, num, den });
+          }
+        }
+      }
+
+      shuffle(easyCandidates).forEach(cand => {
+        if (easyVisual.length >= 4) return;
+        const key = `vis_easy_${cand.count}_${cand.num}_${cand.den}`;
+        if (usedKeys.has(key)) return;
+        usedKeys.add(key);
+
+        const swapOrder = easyVisual.length === 1 ? true : Math.random() < 0.4;
+        const fracHtml = renderFracHtml(cand.num, cand.den);
+        const fracText = `${cand.num}/${cand.den}`;
+        const correctHtml = buildMultExprHtml(cand.count, fracHtml, swapOrder);
+        const correctText = buildMultExprText(cand.count, fracText, swapOrder);
+
+        const distractorDefs = [
+          {
+            html: buildMultExprHtml(cand.count, renderFracHtml(cand.den - cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.den - cand.num}/${cand.den}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.count, renderFracHtml(cand.num, cand.den + 1), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.num}/${cand.den + 1}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.count + 1, fracHtml, swapOrder),
+            text: buildMultExprText(cand.count + 1, fracText, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(Math.max(2, cand.count - 1), fracHtml, swapOrder),
+            text: buildMultExprText(Math.max(2, cand.count - 1), fracText, swapOrder)
+          }
+        ].filter(d => d.text !== correctText);
+
+        const uniqueDistractors = [];
+        const seenOptTexts = new Set([correctText]);
+        for (const d of shuffle(distractorDefs)) {
+          if (!seenOptTexts.has(d.text) && uniqueDistractors.length < 3) {
+            seenOptTexts.add(d.text);
+            uniqueDistractors.push(d);
+          }
+        }
+
+        const options = shuffle([
+          { html: correctHtml, text: correctText, isCorrect: true },
+          ...uniqueDistractors.map(d => ({ html: d.html, text: d.text, isCorrect: false }))
+        ]);
+
+        easyVisual.push({
+          level: 'easy',
+          visualType: 'proper_bars',
+          key,
+          count: cand.count,
+          num: cand.num,
+          den: cand.den,
+          swapOrder,
+          ans: correctText,
+          ansHtml: correctHtml,
+          options
+        });
+      });
+
+      const medCandidates = [];
+      for (let totalParts = 3; totalParts <= 5; totalParts++) {
+        for (let selectedParts = 1; selectedParts < totalParts; selectedParts++) {
+          for (let perPart = 2; perPart <= 4; perPart++) {
+            medCandidates.push({
+              totalParts,
+              selectedParts,
+              perPart,
+              totalDots: totalParts * perPart
+            });
+          }
+        }
+      }
+
+      shuffle(medCandidates).forEach(cand => {
+        if (mediumVisual.length >= 3) return;
+        const key = `vis_med_${cand.totalDots}_${cand.totalParts}_${cand.selectedParts}`;
+        if (usedKeys.has(key)) return;
+        usedKeys.add(key);
+
+        const swapOrder = mediumVisual.length === 1 ? true : Math.random() < 0.4;
+        const fracHtml = renderFracHtml(cand.selectedParts, cand.totalParts);
+        const fracText = `${cand.selectedParts}/${cand.totalParts}`;
+        const correctHtml = buildMultExprHtml(cand.totalDots, fracHtml, swapOrder);
+        const correctText = buildMultExprText(cand.totalDots, fracText, swapOrder);
+
+        const distractorDefs = [
+          {
+            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.totalParts - cand.selectedParts, cand.totalParts), swapOrder),
+            text: buildMultExprText(cand.totalDots, `${cand.totalParts - cand.selectedParts}/${cand.totalParts}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.selectedParts, cand.totalDots), swapOrder),
+            text: buildMultExprText(cand.totalDots, `${cand.selectedParts}/${cand.totalDots}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.perPart, fracHtml, swapOrder),
+            text: buildMultExprText(cand.perPart, fracText, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.selectedParts + 1 > cand.totalParts ? 1 : cand.selectedParts + 1, cand.totalParts), swapOrder),
+            text: buildMultExprText(cand.totalDots, `${cand.selectedParts + 1 > cand.totalParts ? 1 : cand.selectedParts + 1}/${cand.totalParts}`, swapOrder)
+          }
+        ].filter(d => d.text !== correctText);
+
+        const uniqueDistractors = [];
+        const seenOptTexts = new Set([correctText]);
+        for (const d of shuffle(distractorDefs)) {
+          if (!seenOptTexts.has(d.text) && uniqueDistractors.length < 3) {
+            seenOptTexts.add(d.text);
+            uniqueDistractors.push(d);
+          }
+        }
+
+        const options = shuffle([
+          { html: correctHtml, text: correctText, isCorrect: true },
+          ...uniqueDistractors.map(d => ({ html: d.html, text: d.text, isCorrect: false }))
+        ]);
+
+        mediumVisual.push({
+          level: 'medium',
+          visualType: 'total_parts',
+          key,
+          totalDots: cand.totalDots,
+          totalParts: cand.totalParts,
+          selectedParts: cand.selectedParts,
+          perPart: cand.perPart,
+          swapOrder,
+          ans: correctText,
+          ansHtml: correctHtml,
+          options
+        });
+      });
+
+      const hardCandidates = [];
+      for (let whole = 1; whole <= 3; whole++) {
+        for (let den = 3; den <= 6; den++) {
+          for (let num = 1; num < den; num++) {
+            for (let count = 2; count <= 3; count++) {
+              hardCandidates.push({ count, whole, num, den });
+            }
+          }
+        }
+      }
+
+      shuffle(hardCandidates).forEach(cand => {
+        if (hardVisual.length >= 3) return;
+        const key = `vis_hard_${cand.count}_${cand.whole}_${cand.num}_${cand.den}`;
+        if (usedKeys.has(key)) return;
+        usedKeys.add(key);
+
+        const swapOrder = hardVisual.length === 1 ? true : Math.random() < 0.4;
+        const mixedHtml = renderMixedHtml(cand.whole, cand.num, cand.den);
+        const mixedText = `${cand.whole} ${cand.num}/${cand.den}`;
+        const correctHtml = buildMultExprHtml(cand.count, mixedHtml, swapOrder);
+        const correctText = buildMultExprText(cand.count, mixedText, swapOrder);
+
+        const distractorDefs = [
+          {
+            html: buildMultExprHtml(cand.count, renderMixedHtml(cand.whole, cand.den - cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.whole} ${cand.den - cand.num}/${cand.den}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.count, renderMixedHtml(cand.whole + 1, cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.whole + 1} ${cand.num}/${cand.den}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.count, renderFracHtml(cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.num}/${cand.den}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.count + 1, mixedHtml, swapOrder),
+            text: buildMultExprText(cand.count + 1, mixedText, swapOrder)
+          }
+        ].filter(d => d.text !== correctText);
+
+        const uniqueDistractors = [];
+        const seenOptTexts = new Set([correctText]);
+        for (const d of shuffle(distractorDefs)) {
+          if (!seenOptTexts.has(d.text) && uniqueDistractors.length < 3) {
+            seenOptTexts.add(d.text);
+            uniqueDistractors.push(d);
+          }
+        }
+
+        const options = shuffle([
+          { html: correctHtml, text: correctText, isCorrect: true },
+          ...uniqueDistractors.map(d => ({ html: d.html, text: d.text, isCorrect: false }))
+        ]);
+
+        hardVisual.push({
+          level: 'hard',
+          visualType: 'mixed_bars',
+          key,
+          count: cand.count,
+          whole: cand.whole,
+          num: cand.num,
+          den: cand.den,
+          swapOrder,
+          ans: correctText,
+          ansHtml: correctHtml,
+          options
+        });
+      });
+
+      return [...easyVisual.slice(0, 4), ...mediumVisual.slice(0, 3), ...hardVisual.slice(0, 3)];
+    }
+
+    function renderVisualDiagramHtml(q) {
+      if (q.visualType === 'proper_bars') {
+        const barsHtml = Array.from({ length: q.count }).map(() => {
+          const cells = Array.from({ length: q.den }).map((_, idx) => {
+            const cls = idx < q.num ? 'bar-cell shaded-easy' : 'bar-cell';
+            return `<span class="${cls}"></span>`;
+          }).join('');
+          return `<div class="bar-group-card">${cells}</div>`;
+        }).join('');
+        return `<div class="visual-stage visual-stage-easy">${barsHtml}</div>`;
+      }
+
+      if (q.visualType === 'total_parts') {
+        const rowsHtml = Array.from({ length: q.totalParts }).map((_, rIdx) => {
+          const isSelected = rIdx < q.selectedParts;
+          const dots = Array.from({ length: q.perPart }).map(() => `<span class="group-dot"></span>`).join('');
+          return `<div class="group-row-band${isSelected ? ' selected-row' : ''}">${dots}</div>`;
+        }).join('');
+        return `
+          <div class="visual-stage visual-stage-medium">
+            <div class="group-grid-box">${rowsHtml}</div>
+          </div>
+        `;
+      }
+
+      const mixedSetsHtml = Array.from({ length: q.count }).map(() => {
+        const wholeBlocks = Array.from({ length: q.whole }).map(() => `<span class="whole-block-box"></span>`).join('');
+        const cells = Array.from({ length: q.den }).map((_, idx) => {
+          const cls = idx < q.num ? 'bar-cell shaded-hard' : 'bar-cell';
+          return `<span class="${cls}"></span>`;
+        }).join('');
+        return `<div class="mixed-group-set">${wholeBlocks}<div class="bar-group-card">${cells}</div></div>`;
+      }).join('');
+      return `<div class="visual-stage visual-stage-hard">${mixedSetsHtml}</div>`;
+    }
+
+    function renderMcqOptions() {
+      const q = questions[currentQIndex];
+      const grid = document.getElementById('mcq-options-grid');
+      grid.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mcq-option-btn' + (selectedMcqIndex === idx ? ' selected' : '');
+        btn.innerHTML = opt.html;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          selectedMcqIndex = idx;
+          Array.from(grid.children).forEach((child, cIdx) => {
+            child.classList.toggle('selected', cIdx === idx);
+          });
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildReductionStepHtml(q) {
+      const cIntHtml = renderCancelledIntHtml(q.integerVal, q.cancelFactor, q.reducedInt);
+      const cDenHtml = renderCancelledDenHtml(q.denVal, q.cancelFactor, q.reducedDen);
+      const fracCancelled = renderFracHtml(q.impNum, cDenHtml);
+      const afterCancelFrac = renderFracHtml(q.impNum, q.reducedDen);
+      const afterCancelNum = q.reducedInt * q.impNum;
+
+      if (q.swapOrder) {
+        if (q.reducedDen === 1) {
           return `
-            <div class="hint-cancel-box">
-              <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${cancelStep}</span></div>
-              <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${afterCancel}</span></div>
-            </div>
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${renderFracHtml(q.impNum, cDenHtml)} × ${cIntHtml}</div>
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs"><span class="pink-txt">${afterCancelNum}</span></div>
           `;
         }
-        const prodStep = q.swapOrder
-          ? `${renderFracHtml(`${q.num} × ${q.integer}`, q.den)}`
-          : `${renderFracHtml(`${q.integer} × ${q.num}`, q.den)}`;
         return `
-          <div class="hint-cancel-box">
-            <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${prodStep}</span></div>
-          </div>
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${fracCancelled} × ${cIntHtml}</div>
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${renderFracHtml(`${cIntHtml} × ${q.impNum}`, q.reducedDen)}</div>
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${renderFracHtml(afterCancelNum, q.reducedDen)}</div>
+        `;
+      } else {
+        if (q.reducedDen === 1) {
+          return `
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${cIntHtml} × ${renderFracHtml(q.impNum, cDenHtml)}</div>
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs"><span class="pink-txt">${afterCancelNum}</span></div>
+          `;
+        }
+        return `
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${cIntHtml} × ${fracCancelled}</div>
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${renderFracHtml(`${cIntHtml} × ${q.impNum}`, q.reducedDen)}</div>
+          <div class="step-lhs"></div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${renderFracHtml(afterCancelNum, q.reducedDen)}</div>
+        `;
+      }
+    }
+
+    function buildFirstWrongHintHtml(q) {
+      const t = i18n[currentLang];
+      let baseHint = t.hintEasy;
+      if (q.level === 'medium') baseHint = t.hintMedium;
+      else if (q.level === 'hard') baseHint = t.hintHard;
+
+      let stepTwoRows = '';
+      if (q.level === 'hard') {
+        const impFrac = renderFracHtml(q.impNum, q.denVal);
+        const step1Rhs = q.swapOrder ? `${impFrac} × ${q.integerVal}` : `${q.integerVal} × ${impFrac}`;
+        stepTwoRows = `
+          <div class="step-lhs">${q.displayHtml}</div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${step1Rhs}</div>
+        `;
+        if (q.cancelFactor > 1) {
+          stepTwoRows += buildReductionStepHtml(q);
+        } else {
+          const combinedRhs = q.swapOrder
+            ? renderFracHtml(`${q.impNum} × ${q.integerVal}`, q.denVal)
+            : renderFracHtml(`${q.integerVal} × ${q.impNum}`, q.denVal);
+          stepTwoRows += `
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${combinedRhs}</div>
+          `;
+        }
+      } else if (q.cancelFactor > 1) {
+        stepTwoRows = `
+          <div class="step-lhs">${q.displayHtml}</div>
+          ${buildReductionStepHtml(q)}
+        `;
+      } else {
+        const combinedRhs = q.swapOrder
+          ? renderFracHtml(`${q.numVal} × ${q.integerVal}`, q.denVal)
+          : renderFracHtml(`${q.integerVal} × ${q.numVal}`, q.denVal);
+        stepTwoRows = `
+          <div class="step-lhs">${q.displayHtml}</div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${combinedRhs}</div>
         `;
       }
 
-      const impFrac = renderFracHtml(q.improperNum, q.den);
-      const step1Expr = q.swapOrder ? `${impFrac} × ${q.integer}` : `${q.integer} × ${impFrac}`;
-      if (g > 1) {
-        const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den);
-        const afterCancel = q.swapOrder
-          ? `${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
-          : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)}`;
-        return `
-          <div class="hint-cancel-box">
-            <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${step1Expr}</span></div>
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${cancelStep}</span></div>
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${afterCancel}</span></div>
-          </div>
-        `;
-      }
       return `
-        <div class="hint-cancel-box">
-          <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${step1Expr}</span></div>
-          <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(`${q.integer} × ${q.improperNum}`, q.den)}</span></div>
+        <div><strong>${baseHint}</strong></div>
+        <div class="step-container" style="margin-top: 12px; margin-bottom: 4px; font-size: 1.2rem;">
+          <div class="aligned-step-table">
+            ${stepTwoRows}
+          </div>
         </div>
       `;
     }
 
-    /**
-     * 產生詳細題解思路 HTML（參考 image_83ba01 斜線劃去與藍色約簡標示，等號垂直對齊）
-     */
     function renderSolutionCard(q) {
       const t = i18n[currentLang];
-      let stepsHtml = '';
 
-      if (q.level === 'easy' || q.level === 'medium') {
-        const g = gcd(q.integer, q.den);
-        const redInt = q.integer / g;
-        const redDen = q.den / g;
-        const rawProdNum = q.integer * q.num;
-
-        if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.num, q.den);
-          const stepAfterCancelRow = q.swapOrder
-            ? `<div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span></span></div>`
-            : `<div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs"><span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.num, `<span class="blue-txt">${redDen}</span>`)}</span></div>`;
-
-          stepsHtml = `
-            <div class="step-container">
-              <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${cancelStep}</span></div>
-              ${stepAfterCancelRow}
-              <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(redInt * q.num, redDen)}</span></div>
-              <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs"><span class="pink-txt">${q.ansObj.html}</span></span></div>
-            </div>
-          `;
+      if (q.visualType) {
+        let meaningLine = '';
+        if (q.visualType === 'proper_bars') {
+          meaningLine = currentLang === 'zh'
+            ? `每條長條平分成 ${q.den} 份，塗色佔 ${q.num} 份（即 ${renderFracHtml(q.num, q.den)}），共有 ${q.count} 組相同的分數。`
+            : `Each bar is divided into ${q.den} equal parts with ${q.num} shaded (${renderFracHtml(q.num, q.den)}), repeated ${q.count} times.`;
+        } else if (q.visualType === 'total_parts') {
+          meaningLine = currentLang === 'zh'
+            ? `總數共有 ${q.totalDots} 個，平分成 ${q.totalParts} 份，選取其中 ${q.selectedParts} 份，即 ${renderFracHtml(q.selectedParts, q.totalParts)}。`
+            : `There are ${q.totalDots} items in total, divided into ${q.totalParts} equal parts, taking ${q.selectedParts} parts (${renderFracHtml(q.selectedParts, q.totalParts)}).`;
         } else {
-          stepsHtml = `
-            <div class="step-container">
-              <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(`${q.integer} × ${q.num}`, q.den)}</span></div>
-              <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(rawProdNum, q.den)}</span></div>
-              <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs"><span class="pink-txt">${q.ansObj.html}</span></span></div>
+          meaningLine = currentLang === 'zh'
+            ? `每一組有 ${q.whole} 個完整色塊及 ${renderFracHtml(q.num, q.den)}（即 ${renderMixedHtml(q.whole, q.num, q.den)}），共有 ${q.count} 組。`
+            : `Each group shows ${q.whole} whole block(s) and ${renderFracHtml(q.num, q.den)} (${renderMixedHtml(q.whole, q.num, q.den)}), repeated ${q.count} times.`;
+        }
+
+        return `
+          <div class="vertical-solution-card">
+            <div class="solution-header">${t.verticalSolutionTitle}</div>
+            <div class="solution-sub">${t.visualSolutionSub}</div>
+            <div class="step-container" style="font-size: 1.08rem; line-height: 1.8;">
+              <div>${meaningLine}</div>
+              <div style="margin-top: 8px; font-size: 1.35rem;">${currentLang === 'zh' ? '對應乘法算式：' : 'Multiplication expression:'} <span class="pink-txt">${q.ansHtml}</span></div>
             </div>
+            <div class="solution-footer-ans">
+              <span>${t.correctAnsIs}</span>
+              <strong style="color:#e53e3e; font-size:1.3rem;">${q.ansHtml}</strong>
+            </div>
+            <div class="solution-footer-tip">${t.footerTip}</div>
+          </div>
+        `;
+      }
+
+      let rowsHtml = '';
+
+      if (q.level === 'hard') {
+        const impFrac = renderFracHtml(q.impNum, q.denVal);
+        const step1Rhs = q.swapOrder ? `${impFrac} × ${q.integerVal}` : `${q.integerVal} × ${impFrac}`;
+        rowsHtml += `
+          <div class="step-lhs">${q.displayHtml}</div>
+          <div class="step-eq">=</div>
+          <div class="step-rhs">${step1Rhs}</div>
+        `;
+
+        if (q.cancelFactor > 1) {
+          rowsHtml += buildReductionStepHtml(q);
+        } else {
+          const combinedExpr = q.swapOrder ? `${q.impNum} × ${q.integerVal}` : `${q.integerVal} × ${q.impNum}`;
+          rowsHtml += `
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${renderFracHtml(combinedExpr, q.denVal)}</div>
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${renderFracHtml(q.totalNum, q.totalDen)}</div>
           `;
         }
       } else {
-        const g = gcd(q.integer, q.den);
-        const redInt = q.integer / g;
-        const redDen = q.den / g;
-        const impFrac = renderFracHtml(q.improperNum, q.den);
-        const step1Expr = q.swapOrder ? `${impFrac} × ${q.integer}` : `${q.integer} × ${impFrac}`;
-
-        let cancelPartHtml = '';
-        if (g > 1) {
-          const cancelStep = renderSlashCancelExpr(q, q.improperNum, q.den);
-          const afterCancel = q.swapOrder
-            ? `${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)} × <span class="blue-txt">${redInt}</span>`
-            : `<span class="blue-txt">${redInt}</span> × ${renderFracHtml(q.improperNum, `<span class="blue-txt">${redDen}</span>`)}`;
-          cancelPartHtml = `
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${cancelStep}</span></div>
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${afterCancel}</span></div>
+        if (q.cancelFactor > 1) {
+          rowsHtml += `
+            <div class="step-lhs">${q.displayHtml}</div>
+            ${buildReductionStepHtml(q)}
           `;
         } else {
-          cancelPartHtml = `
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(`${q.integer} × ${q.improperNum}`, q.den)}</span></div>
+          const combinedExpr = q.swapOrder ? `${q.numVal} × ${q.integerVal}` : `${q.integerVal} × ${q.numVal}`;
+          rowsHtml += `
+            <div class="step-lhs">${q.displayHtml}</div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${renderFracHtml(combinedExpr, q.denVal)}</div>
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${renderFracHtml(q.totalNum, q.totalDen)}</div>
           `;
         }
+      }
 
-        stepsHtml = `
-          <div class="step-container">
-            <div class="step-row"><span class="step-lhs">${q.displayHtml}</span><span class="step-eq">=</span><span class="step-rhs">${step1Expr}</span></div>
-            ${cancelPartHtml}
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs">${renderFracHtml(redInt * q.improperNum, redDen)}</span></div>
-            <div class="step-row"><span class="step-lhs"></span><span class="step-eq">=</span><span class="step-rhs"><span class="pink-txt">${q.ansObj.html}</span></span></div>
-          </div>
-        `;
+      const finalParts = q.ansParts;
+      const needsConversionRow = !(finalParts.den === q.totalDen && finalParts.simpNum === q.totalNum && q.cancelFactor === 1);
+      if (needsConversionRow) {
+        const finalDisplay = finalParts.den === 1
+          ? `<span class="pink-txt">${finalParts.whole}</span>`
+          : finalParts.whole > 0
+            ? `<span class="pink-txt">${renderMixedHtml(finalParts.whole, finalParts.num, finalParts.den)}</span>`
+            : `<span class="pink-txt">${renderFracHtml(finalParts.num, finalParts.den)}</span>`;
+        if (!(q.cancelFactor > 1 && finalParts.den === 1)) {
+          rowsHtml += `
+            <div class="step-lhs"></div>
+            <div class="step-eq">=</div>
+            <div class="step-rhs">${finalDisplay}</div>
+          `;
+        }
       }
 
       return `
         <div class="vertical-solution-card">
           <div class="solution-header">${t.verticalSolutionTitle}</div>
           <div class="solution-sub">${t.verticalSolutionSub}</div>
-          ${stepsHtml}
+          <div class="step-container">
+            <div class="aligned-step-table">
+              ${rowsHtml}
+            </div>
+          </div>
           <div class="solution-footer-ans">
             <span>${t.correctAnsIs}</span>
-            <strong style="color:#e53e3e; font-size:1.3rem;">${q.ansObj.html}</strong>
+            <strong style="color:#e53e3e; font-size:1.35rem;">${q.ansHtml}</strong>
           </div>
           <div class="solution-footer-tip">${t.footerTip}</div>
         </div>
       `;
-    }
-
-    /**
-     * 語言切換與介面更新
-     */
-    function toggleLanguage() {
-      currentLang = (currentLang === 'zh') ? 'en' : 'zh';
-      document.getElementById('lang-toggle-btn').innerText = (currentLang === 'zh') ? 'English' : '中文';
-
-      document.getElementById('header-title').innerText = i18n[currentLang].appTitle;
-      document.getElementById('home-subtitle').innerText = i18n[currentLang].homeSubtitle;
-      document.getElementById('u1-title').innerText = i18n[currentLang].u1Title;
-      document.getElementById('u1-desc').innerText = i18n[currentLang].u1Desc;
-      document.getElementById('lbl-back-btn').innerText = i18n[currentLang].backBtn;
-
-      if (!document.getElementById('page-quiz').classList.contains('hidden')) {
-        const t = i18n[currentLang];
-        document.getElementById('question-prompt-text').innerText = t.promptText;
-        document.getElementById('input-prefix-label').innerText = t.inputPrefixAns;
-        document.getElementById('ans-whole').placeholder = t.phWhole;
-        document.getElementById('ans-num').placeholder = t.phNum;
-        document.getElementById('ans-den').placeholder = t.phDen;
-        document.getElementById('input-hint-text').innerText = t.inputHint;
-        document.getElementById('btn-submit').innerText = t.submitBtn;
-        document.getElementById('btn-next').innerText = t.nextBtn;
-        refreshQuizHeaderAndDisplay();
-      }
     }
 
     function handleFracKeyPress(e, field) {
@@ -1409,12 +2009,35 @@
       }
     }
 
-    /**
-     * 開始練習
-     */
+    function toggleLanguage() {
+      currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+      document.getElementById('lang-toggle-btn').innerText = (currentLang === 'zh') ? 'English' : '中文';
+
+      document.getElementById('header-title').innerText = i18n[currentLang].appTitle;
+      document.getElementById('home-subtitle').innerText = i18n[currentLang].homeSubtitle;
+      document.getElementById('u1-title').innerText = i18n[currentLang].u1Title;
+      document.getElementById('u1-desc').innerText = i18n[currentLang].u1Desc;
+      document.getElementById('u2-title').innerText = i18n[currentLang].u2Title;
+      document.getElementById('u2-desc').innerText = i18n[currentLang].u2Desc;
+      document.getElementById('lbl-back-btn').innerText = i18n[currentLang].backBtn;
+
+      if (!document.getElementById('page-quiz').classList.contains('hidden')) {
+        const t = i18n[currentLang];
+        document.getElementById('input-prefix-label').innerText = t.inputPrefixAns;
+        document.getElementById('ans-whole').placeholder = t.phWhole;
+        document.getElementById('ans-num').placeholder = t.phNum;
+        document.getElementById('ans-den').placeholder = t.phDen;
+        document.getElementById('input-hint-text').innerText = t.inputHint;
+        document.getElementById('mcq-helper-hint').innerText = t.mcqHelperHint;
+        document.getElementById('btn-submit').innerText = t.submitBtn;
+        document.getElementById('btn-next').innerText = t.nextBtn;
+        refreshQuizHeaderAndDisplay();
+      }
+    }
+
     function startQuiz(mode) {
-      currentMode = 'unit1';
-      questions = generateFractionQuestions();
+      currentMode = mode === 'unit2' ? 'unit2' : 'unit1';
+      questions = currentMode === 'unit2' ? generateVisualQuestions() : generateFractionQuestions();
       currentQIndex = 0;
       records = [];
       startTimeObj = new Date();
@@ -1431,7 +2054,7 @@
       const t = i18n[currentLang];
       const q = questions[currentQIndex];
 
-      document.getElementById('quiz-mode-name').innerText = t.u1Title;
+      document.getElementById('quiz-mode-name').innerText = currentMode === 'unit2' ? t.u2Title : t.u1Title;
       document.getElementById('quiz-progress-text').innerText = `${t.qProgress} ${currentQIndex + 1} / ${questions.length}`;
 
       const lvlBadge = document.getElementById('quiz-level-badge');
@@ -1447,35 +2070,61 @@
         lvlBadge.innerText = t.lvlHard;
       }
 
-      document.getElementById('math-expr-display').innerHTML = q.displayHtml;
+      const exprDisplay = document.getElementById('math-expr-display');
+      const visualArea = document.getElementById('visual-diagram-area');
+      const promptElem = document.getElementById('question-prompt-text');
+
+      if (currentMode === 'unit2') {
+        exprDisplay.classList.add('hidden');
+        visualArea.classList.remove('hidden');
+        visualArea.innerHTML = renderVisualDiagramHtml(q);
+        if (q.level === 'easy') promptElem.innerText = t.promptVisualEasy;
+        else if (q.level === 'medium') promptElem.innerText = t.promptVisualMed;
+        else promptElem.innerText = t.promptVisualHard;
+      } else {
+        visualArea.classList.add('hidden');
+        visualArea.innerHTML = '';
+        exprDisplay.classList.remove('hidden');
+        exprDisplay.innerHTML = q.displayHtml;
+        promptElem.innerText = t.promptText;
+      }
     }
 
     function loadQuestion() {
       wrongAttempts = 0;
+      selectedMcqIndex = null;
       const t = i18n[currentLang];
 
-      document.getElementById('question-prompt-text').innerText = t.promptText;
       document.getElementById('input-prefix-label').innerText = t.inputPrefixAns;
       document.getElementById('ans-whole').placeholder = t.phWhole;
       document.getElementById('ans-num').placeholder = t.phNum;
       document.getElementById('ans-den').placeholder = t.phDen;
       document.getElementById('input-hint-text').innerText = t.inputHint;
+      document.getElementById('mcq-helper-hint').innerText = t.mcqHelperHint;
+
+      const u1Panel = document.getElementById('unit1-answer-panel');
+      const u2Panel = document.getElementById('unit2-answer-panel');
+
+      if (currentMode === 'unit2') {
+        u1Panel.classList.add('hidden');
+        u2Panel.classList.remove('hidden');
+        renderMcqOptions();
+      } else {
+        u2Panel.classList.add('hidden');
+        u1Panel.classList.remove('hidden');
+        const wholeInput = document.getElementById('ans-whole');
+        const numInput = document.getElementById('ans-num');
+        const denInput = document.getElementById('ans-den');
+        wholeInput.value = '';
+        numInput.value = '';
+        denInput.value = '';
+        wholeInput.disabled = false;
+        numInput.disabled = false;
+        denInput.disabled = false;
+        setTimeout(() => numInput.focus(), 100);
+      }
 
       refreshQuizHeaderAndDisplay();
-
-      const wholeInput = document.getElementById('ans-whole');
-      const numInput = document.getElementById('ans-num');
-      const denInput = document.getElementById('ans-den');
-
-      wholeInput.value = '';
-      numInput.value = '';
-      denInput.value = '';
-
-      wholeInput.disabled = false;
-      numInput.disabled = false;
-      denInput.disabled = false;
-
-      setTimeout(() => numInput.focus(), 100);
 
       document.getElementById('feedback-area').classList.add('hidden');
       document.getElementById('feedback-area').innerHTML = '';
@@ -1486,10 +2135,92 @@
       document.getElementById('btn-next').innerText = t.nextBtn;
     }
 
-    /**
-     * 檢查答案與回饋機制（最多兩次作答，第二次答錯顯示完整題解思路）
-     */
     function checkAnswer() {
+      const t = i18n[currentLang];
+      const feedback = document.getElementById('feedback-area');
+      const q = questions[currentQIndex];
+
+      if (currentMode === 'unit2') {
+        if (selectedMcqIndex === null) {
+          feedback.className = 'feedback-box feedback-warning';
+          feedback.innerHTML = `<div><strong>${t.selectOptionFirst}</strong></div>`;
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        const chosenOpt = q.options[selectedMcqIndex];
+        const isCorrect = !!chosenOpt.isCorrect;
+
+        if (!records[currentQIndex]) {
+          records[currentQIndex] = {
+            qIndex: currentQIndex + 1,
+            questionObj: q,
+            targetAns: q.ans,
+            targetHtml: q.ansHtml,
+            userFirstWrong: null,
+            userFirstWrongHtml: null,
+            isCorrectOnFirstTry: false,
+            solved: false
+          };
+        }
+
+        if (isCorrect) {
+          if (wrongAttempts === 0) {
+            records[currentQIndex].isCorrectOnFirstTry = true;
+          }
+          records[currentQIndex].solved = true;
+
+          const optButtons = Array.from(document.getElementById('mcq-options-grid').children);
+          optButtons.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === selectedMcqIndex) btn.classList.add('correct-choice');
+          });
+
+          feedback.className = 'feedback-box feedback-success';
+          feedback.innerHTML = `<strong>${pickRandom(t.praise)}</strong>`;
+          feedback.classList.remove('hidden');
+
+          document.getElementById('btn-submit').classList.add('hidden');
+          document.getElementById('btn-next').classList.remove('hidden');
+          document.getElementById('btn-next').focus();
+        } else {
+          wrongAttempts++;
+          if (records[currentQIndex].userFirstWrongHtml === null) {
+            records[currentQIndex].userFirstWrongHtml = chosenOpt.html;
+            records[currentQIndex].userFirstWrong = chosenOpt.text;
+          }
+
+          if (wrongAttempts < 2) {
+            let hintTxt = t.hintVisualEasy;
+            if (q.level === 'medium') hintTxt = t.hintVisualMed;
+            else if (q.level === 'hard') hintTxt = t.hintVisualHard;
+
+            feedback.className = 'feedback-box feedback-warning';
+            feedback.innerHTML = `
+              <div><strong>${pickRandom(t.encourageVisual)}</strong></div>
+              <div style="margin-top:6px; font-size:0.95rem; color:#744210;">${hintTxt}</div>
+            `;
+            feedback.classList.remove('hidden');
+          } else {
+            const optButtons = Array.from(document.getElementById('mcq-options-grid').children);
+            optButtons.forEach((btn, idx) => {
+              btn.disabled = true;
+              if (q.options[idx].isCorrect) btn.classList.add('correct-choice');
+              else if (idx === selectedMcqIndex) btn.classList.add('wrong-choice');
+            });
+
+            feedback.className = 'feedback-box feedback-danger';
+            feedback.innerHTML = renderSolutionCard(q);
+            feedback.classList.remove('hidden');
+
+            document.getElementById('btn-submit').classList.add('hidden');
+            document.getElementById('btn-next').classList.remove('hidden');
+            document.getElementById('btn-next').focus();
+          }
+        }
+        return;
+      }
+
       const wholeInput = document.getElementById('ans-whole');
       const numInput = document.getElementById('ans-num');
       const denInput = document.getElementById('ans-den');
@@ -1498,30 +2229,15 @@
       const numStr = numInput.value.trim();
       const denStr = denInput.value.trim();
 
-      const t = i18n[currentLang];
-      const feedback = document.getElementById('feedback-area');
-
       if (wholeStr === '' && numStr === '' && denStr === '') {
-        feedback.className = 'feedback-box feedback-warning';
-        feedback.innerHTML = `<div><strong>${t.invalidInputWarn}</strong></div>`;
-        feedback.classList.remove('hidden');
-        numInput.focus();
         return;
       }
 
-      const hasWhole = wholeStr !== '';
-      const hasFrac = numStr !== '' || denStr !== '';
-
-      const wholeVal = hasWhole ? Number(wholeStr) : 0;
-      const numVal = numStr !== '' ? Number(numStr) : 0;
-      const denVal = hasFrac ? (denStr !== '' ? Number(denStr) : NaN) : 1;
-
+      const intRegex = /^[0-9]+$/;
       if (
-        !Number.isInteger(wholeVal) || wholeVal < 0 ||
-        !Number.isInteger(numVal) || numVal < 0 ||
-        !Number.isInteger(denVal) || denVal <= 0 ||
-        (hasFrac && numStr === '') ||
-        (numVal > 0 && denStr === '')
+        (wholeStr !== '' && !intRegex.test(wholeStr)) ||
+        (numStr !== '' && !intRegex.test(numStr)) ||
+        (denStr !== '' && !intRegex.test(denStr))
       ) {
         feedback.className = 'feedback-box feedback-warning';
         feedback.innerHTML = `<div><strong>${t.invalidInputWarn}</strong></div>`;
@@ -1529,29 +2245,69 @@
         return;
       }
 
-      const q = questions[currentQIndex];
-      const userValue = wholeVal + (hasFrac ? (numVal / denVal) : 0);
-      const valueMatches = Math.abs(userValue - q.ansValue) < 1e-6;
-
-      let isReduced = true;
-      let validMixedPart = true;
+      let isWholeOnly = false;
+      let userWhole = 0;
+      let userNum = 0;
+      let userDen = 1;
       let userDisplayHtml = '';
+      let userDisplayText = '';
 
-      if (hasFrac && numVal > 0) {
-        isReduced = (gcd(numVal, denVal) === 1);
-        validMixedPart = (!hasWhole || numVal < denVal);
-        userDisplayHtml = hasWhole ? renderMixedHtml(wholeVal, numVal, denVal) : renderFracHtml(numVal, denVal);
+      if (wholeStr !== '' && numStr === '' && denStr === '') {
+        userWhole = parseInt(wholeStr, 10);
+        isWholeOnly = true;
+        userDisplayHtml = `${userWhole}`;
+        userDisplayText = `${userWhole}`;
       } else {
-        userDisplayHtml = `<span>${wholeVal}</span>`;
+        if (numStr === '' || denStr === '') {
+          feedback.className = 'feedback-box feedback-warning';
+          feedback.innerHTML = `<div><strong>${t.invalidInputWarn}</strong></div>`;
+          feedback.classList.remove('hidden');
+          return;
+        }
+        userWhole = wholeStr === '' ? 0 : parseInt(wholeStr, 10);
+        userNum = parseInt(numStr, 10);
+        userDen = parseInt(denStr, 10);
+
+        if (userDen <= 0) {
+          feedback.className = 'feedback-box feedback-warning';
+          feedback.innerHTML = `<div><strong>${t.invalidInputWarn}</strong></div>`;
+          feedback.classList.remove('hidden');
+          return;
+        }
+
+        if (userWhole > 0) {
+          userDisplayHtml = renderMixedHtml(userWhole, userNum, userDen);
+          userDisplayText = `${userWhole} ${userNum}/${userDen}`;
+        } else {
+          userDisplayHtml = renderFracHtml(userNum, userDen);
+          userDisplayText = `${userNum}/${userDen}`;
+        }
       }
 
-      const isCorrect = valueMatches && isReduced && validMixedPart;
+      const targetParts = q.ansParts;
+      let isCorrect = false;
+      let warningNote = '';
 
-      let softWarningMsg = null;
-      if (valueMatches && !validMixedPart) {
-        softWarningMsg = t.improperMixedWarn;
-      } else if (valueMatches && !isReduced) {
-        softWarningMsg = t.notReducedWarn;
+      if (isWholeOnly) {
+        if (targetParts.den === 1 && userWhole === targetParts.whole) {
+          isCorrect = true;
+        } else if (targetParts.den !== 1 && Math.abs(userWhole - (targetParts.simpNum / targetParts.simpDen)) < 1e-6) {
+          warningNote = t.notReducedWarn;
+        }
+      } else {
+        if (userWhole > 0 && userNum >= userDen) {
+          warningNote = t.improperMixedWarn;
+        } else {
+          const userImproperNum = userWhole * userDen + userNum;
+          const sameValue = (userImproperNum * targetParts.simpDen) === (targetParts.simpNum * userDen);
+          if (sameValue) {
+            if (gcd(userNum, userDen) === 1) {
+              isCorrect = true;
+            } else {
+              warningNote = t.notReducedWarn;
+            }
+          }
+        }
       }
 
       if (!records[currentQIndex]) {
@@ -1559,7 +2315,7 @@
           qIndex: currentQIndex + 1,
           questionObj: q,
           targetAns: q.ans,
-          targetHtml: q.ansObj.html,
+          targetHtml: q.ansHtml,
           userFirstWrong: null,
           userFirstWrongHtml: null,
           isCorrectOnFirstTry: false,
@@ -1573,9 +2329,8 @@
         }
         records[currentQIndex].solved = true;
 
-        const randomPraise = pickRandom(t.praise);
         feedback.className = 'feedback-box feedback-success';
-        feedback.innerHTML = `<strong>${randomPraise}</strong>`;
+        feedback.innerHTML = `<strong>${pickRandom(t.praise)}</strong>`;
         feedback.classList.remove('hidden');
 
         wholeInput.disabled = true;
@@ -1588,36 +2343,28 @@
         wrongAttempts++;
         if (records[currentQIndex].userFirstWrongHtml === null) {
           records[currentQIndex].userFirstWrongHtml = userDisplayHtml;
-          records[currentQIndex].userFirstWrong = `${wholeStr ? wholeStr + ' ' : ''}${hasFrac ? numStr + '/' + denStr : ''}`.trim();
+          records[currentQIndex].userFirstWrong = userDisplayText;
         }
 
         if (wrongAttempts < 2) {
-          const randomEnc = pickRandom(t.encourage);
-          let hintText = t.hintEasy;
-          if (q.level === 'medium') hintText = t.hintMedium;
-          else if (q.level === 'hard') hintText = t.hintHard;
-
-          const extraDetail = softWarningMsg
-            ? `<div style="margin-top:6px; font-size:0.98rem; color:#9b2c2c; font-weight:bold;">${softWarningMsg}</div>`
-            : `<div style="margin-top:6px; font-size:0.95rem; color:#744210;">${hintText}</div>${buildSecondStepHintHtml(q)}`;
+          const hintContent = warningNote
+            ? `<div style="margin-top:6px; font-size:0.96rem; color:#9b2c2c; font-weight:bold;">${warningNote}</div>`
+            : `<div style="margin-top:8px; font-size:0.96rem; color:#744210;">${buildFirstWrongHintHtml(q)}</div>`;
 
           feedback.className = 'feedback-box feedback-warning';
           feedback.innerHTML = `
-            <div><strong>${randomEnc}</strong></div>
-            ${extraDetail}
+            <div><strong>${pickRandom(t.encourage)}</strong></div>
+            ${hintContent}
           `;
           feedback.classList.remove('hidden');
 
-          if (!softWarningMsg) {
-            wholeInput.value = '';
-            numInput.value = '';
-            denInput.value = '';
-          }
+          wholeInput.value = '';
+          numInput.value = '';
+          denInput.value = '';
           numInput.focus();
         } else {
-          const solutionHTML = renderSolutionCard(q);
           feedback.className = 'feedback-box feedback-danger';
-          feedback.innerHTML = solutionHTML;
+          feedback.innerHTML = renderSolutionCard(q);
           feedback.classList.remove('hidden');
 
           wholeInput.disabled = true;
@@ -1639,9 +2386,6 @@
       }
     }
 
-    /**
-     * 時間格式化與答題報告生成
-     */
     function formatDate(d) {
       const pad = (n) => n.toString().padStart(2, '0');
       const dateStr = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
@@ -1693,13 +2437,13 @@
         if (r && r.isCorrectOnFirstTry) correctCount++;
       });
 
-      const total = records.length || 10;
-      const accuracyPct = Math.round((correctCount / total) * 100);
+      const total = records.length;
+      const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
       document.getElementById('val-correct-count').innerText = `${correctCount} / ${total}`;
       document.getElementById('val-accuracy').innerText = `${accuracyPct}%`;
 
-      document.getElementById('report-unit-name').innerText = t.u1Title;
+      document.getElementById('report-unit-name').innerText = currentMode === 'unit2' ? t.u2Title : t.u1Title;
       document.getElementById('val-unit-mastery').innerText = `${correctCount} / ${total} (${accuracyPct}%)`;
 
       const correctContainer = document.getElementById('correct-list-container');
@@ -1711,10 +2455,13 @@
       } else {
         correctItems.forEach(item => {
           const qText = t.questionLabel.replace('{n}', item.qIndex);
+          const qLabelContent = item.questionObj.visualType
+            ? `${qText} (${item.questionObj.level === 'easy' ? t.lvlEasy : item.questionObj.level === 'medium' ? t.lvlMed : t.lvlHard})`
+            : `${qText} : ${item.questionObj.displayHtml}`;
           const itemDiv = document.createElement('div');
           itemDiv.className = 'item-card-correct';
           itemDiv.innerHTML = `
-            <div class="item-q-title">${qText} : ${item.questionObj.displayHtml}</div>
+            <div class="item-q-title">${qLabelContent}</div>
             <div class="item-ans-text">${t.ansLabel} : ${item.targetHtml}</div>
           `;
           correctContainer.appendChild(itemDiv);
@@ -1730,11 +2477,14 @@
       } else {
         wrongItems.forEach(item => {
           const qText = t.questionLabel.replace('{n}', item.qIndex);
+          const qLabelContent = item.questionObj.visualType
+            ? `${qText} (${item.questionObj.level === 'easy' ? t.lvlEasy : item.questionObj.level === 'medium' ? t.lvlMed : t.lvlHard})`
+            : `${qText} : ${item.questionObj.displayHtml}`;
           const userAnsDisplay = item.userFirstWrongHtml !== null ? item.userFirstWrongHtml : '-';
           const itemDiv = document.createElement('div');
           itemDiv.className = 'item-card-wrong';
           itemDiv.innerHTML = `
-            <div class="item-q-title">${qText} : ${item.questionObj.displayHtml}</div>
+            <div class="item-q-title">${qLabelContent}</div>
             <div class="item-ans-text">${t.yourAnsLabel} : ${userAnsDisplay} &nbsp;|&nbsp; ${t.ansLabel} : ${item.targetHtml}</div>
           `;
           wrongContainer.appendChild(itemDiv);
@@ -1744,7 +2494,7 @@
 
     function downloadReportImage() {
       const element = document.getElementById('report-card-to-capture');
-      if (!element || typeof html2canvas === 'undefined') return;
+      if (!element) return;
 
       html2canvas(element, {
         scale: 2,
@@ -1752,7 +2502,7 @@
         useCORS: true
       }).then(canvas => {
         const link = document.createElement('a');
-        link.download = `Fraction_Times_Integer_Report_${new Date().toISOString().slice(0, 10)}.png`;
+        link.download = `Fraction_Integer_Report_${new Date().toISOString().slice(0,10)}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }).catch(err => {
@@ -1799,20 +2549,6 @@
       document.getElementById('page-home').classList.remove('hidden');
       document.getElementById('lang-toggle-btn').classList.remove('hidden');
     }
-
-    // 確保內聯事件處理器在各種環境下都能穩定呼叫
-    window.startQuiz = startQuiz;
-    window.toggleLanguage = toggleLanguage;
-    window.handleFracKeyPress = handleFracKeyPress;
-    window.checkAnswer = checkAnswer;
-    window.nextQuestion = nextQuestion;
-    window.askReturnHome = askReturnHome;
-    window.downloadReportImage = downloadReportImage;
-    window.retryPractice = retryPractice;
-    window.goHome = goHome;
-    window.openModal = openModal;
-    window.closeModal = closeModal;
-    window.confirmModalAction = confirmModalAction;
   </script>
   <script src="https://mathteacher1618.github.io/my_fixes/ipad_fix.js"></script>
 </body>
