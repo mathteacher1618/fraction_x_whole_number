@@ -255,11 +255,56 @@
 
     .bar-group-card {
       display: inline-flex;
+      width: 120px;
+      height: 54px;
       border: 2.5px solid #1a202c;
       background: #ffffff;
       border-radius: 3px;
       overflow: hidden;
       box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .bar-cell {
+      flex: 1;
+      height: 100%;
+      border-right: 2px solid #1a202c;
+      background: #ffffff;
+    }
+
+    .bar-cell:last-child {
+      border-right: none;
+    }
+
+    .bar-cell.shaded-easy {
+      background-color: #d99b52;
+    }
+
+    .mixed-group-set {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
+
+    .whole-block-box {
+      width: 120px;
+      height: 54px;
+      border: 2.5px solid #1a202c;
+      background-color: #e6ee9c;
+      border-radius: 3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .bar-cell.shaded-hard {
+      background-color: #e6ee9c;
+    }
+
+    .pie-svg-card {
+      width: 72px;
+      height: 72px;
+      display: inline-block;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
     }
 
     .bar-cell {
@@ -1033,6 +1078,7 @@
     let startTimeObj = null;
     let modalActionCallback = null;
     let selectedMcqIndex = null;
+    const recentVisualQuestionKeys = new Set();
 
     const i18n = {
       zh: {
@@ -1484,9 +1530,23 @@
      */
     function generateVisualQuestions() {
       const usedKeys = new Set();
+      if (recentVisualQuestionKeys.size > 350) {
+        recentVisualQuestionKeys.clear();
+      }
       const easyVisual = [];
       const mediumVisual = [];
       const hardVisual = [];
+
+      const isQuestionUnique = (key) => {
+        if (usedKeys.has(key)) return false;
+        if (recentVisualQuestionKeys.has(key)) return false;
+        return true;
+      };
+
+      const markQuestionUsed = (key) => {
+        usedKeys.add(key);
+        recentVisualQuestionKeys.add(key);
+      };
 
       const buildMultExprHtml = (count, fracHtml, swapOrder) => {
         return swapOrder ? `${fracHtml} × ${count}` : `${count} × ${fracHtml}`;
@@ -1496,20 +1556,51 @@
         return swapOrder ? `${fracText} × ${count}` : `${count} × ${fracText}`;
       };
 
+      // 初階題庫：保持容易數格的分母（2～6），搭配長條圖與圓形扇形圖兩種視覺表徵，專注於「幾組真分數連加」概念
       const easyCandidates = [];
-      for (let den = 3; den <= 8; den++) {
+      for (let den = 2; den <= 6; den++) {
         for (let num = 1; num < den; num++) {
           for (let count = 2; count <= 4; count++) {
-            easyCandidates.push({ count, num, den });
+            for (const shape of ['bar', 'circle']) {
+              easyCandidates.push({ count, num, den, shape });
+            }
           }
         }
       }
 
-      shuffle(easyCandidates).forEach(cand => {
-        if (easyVisual.length >= 4) return;
-        const key = `vis_easy_${cand.count}_${cand.num}_${cand.den}`;
-        if (usedKeys.has(key)) return;
-        usedKeys.add(key);
+      const pickUniqueVisualCandidates = (candidates, targetCount, keyBuilder) => {
+        const shuffled = shuffle(candidates);
+        const picked = [];
+
+        for (const cand of shuffled) {
+          if (picked.length >= targetCount) break;
+          const key = keyBuilder(cand);
+          if (isQuestionUnique(key)) {
+            picked.push({ cand, key });
+          }
+        }
+
+        if (picked.length < targetCount) {
+          for (const cand of shuffled) {
+            if (picked.length >= targetCount) break;
+            const key = keyBuilder(cand);
+            if (!usedKeys.has(key) && !picked.some(p => p.key === key)) {
+              picked.push({ cand, key });
+            }
+          }
+        }
+
+        return picked;
+      };
+
+      const chosenEasy = pickUniqueVisualCandidates(
+        easyCandidates,
+        4,
+        (c) => `vis_easy_${c.shape}_${c.count}_${c.num}_${c.den}`
+      );
+
+      chosenEasy.forEach(({ cand, key }) => {
+        markQuestionUsed(key);
 
         const swapOrder = easyVisual.length === 1 ? true : Math.random() < 0.4;
         const fracHtml = renderFracHtml(cand.num, cand.den);
@@ -1517,22 +1608,23 @@
         const correctHtml = buildMultExprHtml(cand.count, fracHtml, swapOrder);
         const correctText = buildMultExprText(cand.count, fracText, swapOrder);
 
+        // 干擾項針對常見概念迷思：數錯塗色與空白份數、把「組數」與「分子/分母」混淆、數錯組數
         const distractorDefs = [
           {
             html: buildMultExprHtml(cand.count, renderFracHtml(cand.den - cand.num, cand.den), swapOrder),
             text: buildMultExprText(cand.count, `${cand.den - cand.num}/${cand.den}`, swapOrder)
           },
           {
-            html: buildMultExprHtml(cand.count, renderFracHtml(cand.num, cand.den + 1), swapOrder),
-            text: buildMultExprText(cand.count, `${cand.num}/${cand.den + 1}`, swapOrder)
+            html: buildMultExprHtml(cand.den, renderFracHtml(cand.num, cand.count), swapOrder),
+            text: buildMultExprText(cand.den, `${cand.num}/${cand.count}`, swapOrder)
           },
           {
             html: buildMultExprHtml(cand.count + 1, fracHtml, swapOrder),
             text: buildMultExprText(cand.count + 1, fracText, swapOrder)
           },
           {
-            html: buildMultExprHtml(Math.max(2, cand.count - 1), fracHtml, swapOrder),
-            text: buildMultExprText(Math.max(2, cand.count - 1), fracText, swapOrder)
+            html: buildMultExprHtml(cand.num, renderFracHtml(cand.count, cand.den), swapOrder),
+            text: buildMultExprText(cand.num, `${cand.count}/${cand.den}`, swapOrder)
           }
         ].filter(d => d.text !== correctText);
 
@@ -1553,6 +1645,7 @@
         easyVisual.push({
           level: 'easy',
           visualType: 'proper_bars',
+          shape: cand.shape,
           key,
           count: cand.count,
           num: cand.num,
@@ -1564,25 +1657,32 @@
         });
       });
 
+      // 中階題庫：平分份數（2～5 份）、每份數量（2～5 個，總數不超過 20，清晰易數），重點在於「總數的幾分之幾」乘法意義
       const medCandidates = [];
-      for (let totalParts = 3; totalParts <= 5; totalParts++) {
+      for (let totalParts = 2; totalParts <= 5; totalParts++) {
         for (let selectedParts = 1; selectedParts < totalParts; selectedParts++) {
-          for (let perPart = 2; perPart <= 4; perPart++) {
-            medCandidates.push({
-              totalParts,
-              selectedParts,
-              perPart,
-              totalDots: totalParts * perPart
-            });
+          for (let perPart = 2; perPart <= 5; perPart++) {
+            const totalDots = totalParts * perPart;
+            if (totalDots <= 20) {
+              medCandidates.push({
+                totalParts,
+                selectedParts,
+                perPart,
+                totalDots
+              });
+            }
           }
         }
       }
 
-      shuffle(medCandidates).forEach(cand => {
-        if (mediumVisual.length >= 3) return;
-        const key = `vis_med_${cand.totalDots}_${cand.totalParts}_${cand.selectedParts}`;
-        if (usedKeys.has(key)) return;
-        usedKeys.add(key);
+      const chosenMedium = pickUniqueVisualCandidates(
+        medCandidates,
+        3,
+        (c) => `vis_med_${c.totalDots}_${c.totalParts}_${c.selectedParts}_${c.perPart}`
+      );
+
+      chosenMedium.forEach(({ cand, key }) => {
+        markQuestionUsed(key);
 
         const swapOrder = mediumVisual.length === 1 ? true : Math.random() < 0.4;
         const fracHtml = renderFracHtml(cand.selectedParts, cand.totalParts);
@@ -1590,22 +1690,23 @@
         const correctHtml = buildMultExprHtml(cand.totalDots, fracHtml, swapOrder);
         const correctText = buildMultExprText(cand.totalDots, fracText, swapOrder);
 
+        // 干擾項針對常見概念迷思：誤把「每份數量」當總數、誤選「未塗色份數」、誤把「總數」當分母
         const distractorDefs = [
           {
             html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.totalParts - cand.selectedParts, cand.totalParts), swapOrder),
             text: buildMultExprText(cand.totalDots, `${cand.totalParts - cand.selectedParts}/${cand.totalParts}`, swapOrder)
           },
           {
-            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.selectedParts, cand.totalDots), swapOrder),
-            text: buildMultExprText(cand.totalDots, `${cand.selectedParts}/${cand.totalDots}`, swapOrder)
-          },
-          {
             html: buildMultExprHtml(cand.perPart, fracHtml, swapOrder),
             text: buildMultExprText(cand.perPart, fracText, swapOrder)
           },
           {
-            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.selectedParts + 1 > cand.totalParts ? 1 : cand.selectedParts + 1, cand.totalParts), swapOrder),
-            text: buildMultExprText(cand.totalDots, `${cand.selectedParts + 1 > cand.totalParts ? 1 : cand.selectedParts + 1}/${cand.totalParts}`, swapOrder)
+            html: buildMultExprHtml(cand.totalDots, renderFracHtml(cand.selectedParts, cand.totalDots), swapOrder),
+            text: buildMultExprText(cand.totalDots, `${cand.selectedParts}/${cand.totalDots}`, swapOrder)
+          },
+          {
+            html: buildMultExprHtml(cand.totalParts, renderFracHtml(cand.selectedParts, cand.perPart), swapOrder),
+            text: buildMultExprText(cand.totalParts, `${cand.selectedParts}/${cand.perPart}`, swapOrder)
           }
         ].filter(d => d.text !== correctText);
 
@@ -1638,22 +1739,28 @@
         });
       });
 
+      // 高階題庫：保持容易數格的分母（2～6），整數部分 1～3，組數 2～3，搭配長條與圓形兩種圖形，且「1 整體」與「分數部分」等寬/等大
       const hardCandidates = [];
       for (let whole = 1; whole <= 3; whole++) {
-        for (let den = 3; den <= 6; den++) {
+        for (let den = 2; den <= 6; den++) {
           for (let num = 1; num < den; num++) {
             for (let count = 2; count <= 3; count++) {
-              hardCandidates.push({ count, whole, num, den });
+              for (const shape of ['bar', 'circle']) {
+                hardCandidates.push({ count, whole, num, den, shape });
+              }
             }
           }
         }
       }
 
-      shuffle(hardCandidates).forEach(cand => {
-        if (hardVisual.length >= 3) return;
-        const key = `vis_hard_${cand.count}_${cand.whole}_${cand.num}_${cand.den}`;
-        if (usedKeys.has(key)) return;
-        usedKeys.add(key);
+      const chosenHard = pickUniqueVisualCandidates(
+        hardCandidates,
+        3,
+        (c) => `vis_hard_${c.shape}_${c.count}_${c.whole}_${c.num}_${c.den}`
+      );
+
+      chosenHard.forEach(({ cand, key }) => {
+        markQuestionUsed(key);
 
         const swapOrder = hardVisual.length === 1 ? true : Math.random() < 0.4;
         const mixedHtml = renderMixedHtml(cand.whole, cand.num, cand.den);
@@ -1661,7 +1768,12 @@
         const correctHtml = buildMultExprHtml(cand.count, mixedHtml, swapOrder);
         const correctText = buildMultExprText(cand.count, mixedText, swapOrder);
 
+        // 干擾項針對帶分數乘法概念迷思：忽略整數部分只寫真分數、數錯空白格、整數部分誤加 1、把組數與整數部分對調
         const distractorDefs = [
+          {
+            html: buildMultExprHtml(cand.count, renderFracHtml(cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.count, `${cand.num}/${cand.den}`, swapOrder)
+          },
           {
             html: buildMultExprHtml(cand.count, renderMixedHtml(cand.whole, cand.den - cand.num, cand.den), swapOrder),
             text: buildMultExprText(cand.count, `${cand.whole} ${cand.den - cand.num}/${cand.den}`, swapOrder)
@@ -1671,12 +1783,8 @@
             text: buildMultExprText(cand.count, `${cand.whole + 1} ${cand.num}/${cand.den}`, swapOrder)
           },
           {
-            html: buildMultExprHtml(cand.count, renderFracHtml(cand.num, cand.den), swapOrder),
-            text: buildMultExprText(cand.count, `${cand.num}/${cand.den}`, swapOrder)
-          },
-          {
-            html: buildMultExprHtml(cand.count + 1, mixedHtml, swapOrder),
-            text: buildMultExprText(cand.count + 1, mixedText, swapOrder)
+            html: buildMultExprHtml(cand.whole, renderMixedHtml(cand.count, cand.num, cand.den), swapOrder),
+            text: buildMultExprText(cand.whole, `${cand.count} ${cand.num}/${cand.den}`, swapOrder)
           }
         ].filter(d => d.text !== correctText);
 
@@ -1697,6 +1805,7 @@
         hardVisual.push({
           level: 'hard',
           visualType: 'mixed_bars',
+          shape: cand.shape,
           key,
           count: cand.count,
           whole: cand.whole,
@@ -1712,8 +1821,35 @@
       return [...easyVisual.slice(0, 4), ...mediumVisual.slice(0, 3), ...hardVisual.slice(0, 3)];
     }
 
+    function renderPieSvgHtml(num, den, fillColor) {
+      const cx = 36;
+      const cy = 36;
+      const r = 32;
+      let slices = '';
+      for (let i = 0; i < den; i++) {
+        const startAngle = (i * 360 / den - 90) * Math.PI / 180;
+        const endAngle = ((i + 1) * 360 / den - 90) * Math.PI / 180;
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const largeArc = (360 / den) > 180 ? 1 : 0;
+        const fill = i < num ? fillColor : '#ffffff';
+        slices += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${fill}" stroke="#1a202c" stroke-width="2" />`;
+      }
+      return `<svg class="pie-svg-card" viewBox="0 0 72 72">${slices}</svg>`;
+    }
+
+    function renderWholePieSvgHtml(fillColor) {
+      return `<svg class="pie-svg-card" viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="${fillColor}" stroke="#1a202c" stroke-width="2.2" /></svg>`;
+    }
+
     function renderVisualDiagramHtml(q) {
       if (q.visualType === 'proper_bars') {
+        if (q.shape === 'circle') {
+          const piesHtml = Array.from({ length: q.count }).map(() => renderPieSvgHtml(q.num, q.den, '#d99b52')).join('');
+          return `<div class="visual-stage visual-stage-easy">${piesHtml}</div>`;
+        }
         const barsHtml = Array.from({ length: q.count }).map(() => {
           const cells = Array.from({ length: q.den }).map((_, idx) => {
             const cls = idx < q.num ? 'bar-cell shaded-easy' : 'bar-cell';
@@ -1735,6 +1871,15 @@
             <div class="group-grid-box">${rowsHtml}</div>
           </div>
         `;
+      }
+
+      if (q.shape === 'circle') {
+        const mixedCircleSetsHtml = Array.from({ length: q.count }).map(() => {
+          const wholeCircles = Array.from({ length: q.whole }).map(() => renderWholePieSvgHtml('#e6ee9c')).join('');
+          const partCircle = renderPieSvgHtml(q.num, q.den, '#e6ee9c');
+          return `<div class="mixed-group-set">${wholeCircles}${partCircle}</div>`;
+        }).join('');
+        return `<div class="visual-stage visual-stage-hard">${mixedCircleSetsHtml}</div>`;
       }
 
       const mixedSetsHtml = Array.from({ length: q.count }).map(() => {
